@@ -402,6 +402,60 @@ def invia_email(oggetto, testo, corpo):
     return True
 
 
+def tabella_markdown(cfg, risultati, nota, oggi):
+    """Riepilogo in Markdown per la segnalazione su GitHub (GitHub la inoltra per email)."""
+    righe = sorted(risultati, key=lambda r: (not r["novita"], r["totale"], r["dal"]))[: cfg["email"]["max_righe"]]
+    bud = {a: budget_volo(cfg, a, 3) for a in cfg["aeroporti"]}
+    nuove = sum(1 for r in risultati if r["novita"])
+    out = [f"**{len(risultati)} voli nel budget, {nuove} novità** · ricerca del {oggi.strftime('%d/%m/%Y')}", "",
+           f"{nota}", "",
+           "Budget volo andata + ritorno a persona: " + ", ".join(f"{a} € {b}" for a, b in bud.items())
+           + f". Totale = volo × {cfg['persone']} persone + auto, pedaggi e parcheggio.", ""]
+    if not righe:
+        out.append("Oggi nessun volo rientra nel budget.")
+        return "\n".join(out)
+    out += ["| Date | Meta | Da | Compagnia | Orari | Volo a pers. | Totale | |", "|---|---|---|---|---|--:|--:|---|"]
+    for r in righe:
+        date = f"{etichetta(d(r['dal']))} → {etichetta(d(r['al']))}" + (f" (ponte {r['ponte']})" if r["tipo"] == "ponte" else "")
+        orari = f"{r['andata']} / {r['ritorno'] or 'dalle ' + cfg['orari']['ritorno_dalle']}"
+        nov = f" **{r['novita']}**" if r["novita"] else ""
+        cella = lambda s: str(s).replace("|", "/")
+        out.append(f"| {cella(date)} | **{cella(r['citta'])}** {r['meta']} | {r['aeroporto']} | {cella(r['compagnia'])} | {orari} "
+                   f"| € {r['prezzo']:.0f} | € {r['totale']}{nov} | [Prenota]({r['link']}) |")
+    if len(risultati) > len(righe):
+        out += ["", f"_Mostrate le prime {len(righe)} offerte su {len(risultati)}._"]
+    out += ["", "_I prezzi cambiano: verifica sempre sul sito della compagnia prima di prenotare._"]
+    return "\n".join(out)
+
+
+def api_github(metodo, percorso, dati=None):
+    token, repo = os.environ["GITHUB_TOKEN"], os.environ["GITHUB_REPOSITORY"]
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}{percorso}", method=metodo,
+        data=json.dumps(dati).encode() if dati is not None else None,
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json", "User-Agent": "weekend-low-cost"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def pubblica_segnalazione(oggetto, corpo_md):
+    """Apre una segnalazione (issue) con il riepilogo e chiude quella del giorno prima.
+    GitHub manda l'email al proprietario del repository: nessuna password necessaria."""
+    if not (os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY")):
+        return False
+    etichetta_issue = "ricerca-voli"
+    for vecchia in api_github("GET", f"/issues?state=open&labels={etichetta_issue}&per_page=50"):
+        api_github("PATCH", f"/issues/{vecchia['number']}", {"state": "closed"})
+    dati = {"title": oggetto, "body": corpo_md, "labels": [etichetta_issue]}
+    proprietario = os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if proprietario:
+        dati["assignees"] = [proprietario]
+    nuova = api_github("POST", "/issues", dati)
+    print("Segnalazione pubblicata:", nuova.get("html_url"))
+    return True
+
+
 def main():
     cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
     oggi = dt.date.today()
@@ -429,7 +483,14 @@ def main():
 
     novita = any(r["novita"] for r in risultati)
     if novita or cfg["email"]["invia_anche_senza_novita"]:
-        invia_email(*componi_email(cfg, risultati, errori, chiamate, oggi, nota))
+        oggetto, testo, corpo = componi_email(cfg, risultati, errori, chiamate, oggi, nota)
+        inviata = False
+        try:
+            inviata = invia_email(oggetto, testo, corpo)
+        except Exception as e:
+            print(f"! Email Gmail non inviata: {e}", file=sys.stderr)
+        if not inviata:
+            pubblica_segnalazione(oggetto, tabella_markdown(cfg, risultati, nota, oggi))
 
 
 if __name__ == "__main__":

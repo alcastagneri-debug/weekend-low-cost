@@ -112,6 +112,9 @@ def test():
     scan.confronta(ris, {})
 
     oggetto, testo, corpo = scan.componi_email(cfg, ris, 0, ch, OGGI, "Ryanair + Google Voli")
+    md = scan.tabella_markdown(cfg, ris, "Ryanair + Google Voli", OGGI)
+    assert md.count("| [Prenota](") == min(len(ris), cfg["email"]["max_righe"]) and "**nuova**" in md
+    Path("/tmp/anteprima_issue.md").write_text(md, encoding="utf-8")
     Path("/tmp/anteprima_email.html").write_text(corpo, encoding="utf-8")
     print(oggetto)
     print("\n".join(testo.splitlines()[:6]))
