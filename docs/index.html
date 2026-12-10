@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekend low cost Torino</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d5fe0">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: agente di viaggio pratico, diretto, niente fronzoli
+   IDEA: il tabellone partenze di un aeroporto: ogni riga è un weekend
+   PICTURE: il tabellone dei prossimi weekend, con i bottoni di ricerca per aeroporto
+   COLOUR and TYPE: bianco, inchiostro, blu cielo dominante, mandarino per prezzi e festivi; Barlow Condensed + Inter
+   LAYOUT: titolo breve, filtri, tabellone, poi registro offerte e costi di trasferimento */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#121820,#eef2f7);--mute:light-dark(#5b6573,#9aa6b6);--sky:light-dark(#1d5fe0,#5b93ff);--sky2:light-dark(#e8f0ff,#16243a);--tan:light-dark(#e8551f,#ff8a5c);--line:light-dark(#e3e7ee,#24324a);--card:light-dark(#f6f8fb,#131e2e);--ok:light-dark(#137a43,#4fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:32px;margin-bottom:12px}
+.lede{color:var(--mute);max-width:68ch;margin:8px 0 0}
+.top{background:var(--sky);color:#fff;padding-bottom:28px}
+.top .lede{color:#dbe6ff}
+.filters{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:22px;align-items:end}
+.f label{display:block;font-size:13px;color:#dbe6ff;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #ffffff88;background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:#1d5fe0;border-color:#fff}
+select,input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.top select,.top input{border-color:#ffffff88}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.board{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 20px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.when{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;line-height:1.05;white-space:nowrap}
+.when small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:4px;white-space:normal}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;color:var(--tan);margin-top:6px}
+.best{font:600 14px Inter,sans-serif;color:var(--ok);margin-top:6px}
+.origins{display:grid;gap:8px}
+.orig{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.code{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;width:52px;color:var(--sky)}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif;white-space:nowrap}
+.go:hover{border-color:var(--sky);color:var(--sky)}
+.row.off{background:transparent;border-style:dashed;padding:10px 16px;opacity:.75}.row.off .when{font-size:20px;color:var(--mute)}.offwhy{color:var(--mute);font-weight:600;align-self:center}
+.tag.ponte{display:block;color:var(--sky);line-height:1.35}.pl{font:600 13px Inter,sans-serif;color:var(--mute);width:62px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.tabs button{min-height:44px;padding:0 16px;border-radius:10px 10px 0 0;border:0;background:#ffffff26;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.panel[hidden],#wkfilters[hidden]{display:none}#months{flex-wrap:nowrap;padding-bottom:4px}#months .chip{flex:none;min-height:40px}
+.skip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 14px;border-radius:22px;background:var(--card);border:1.5px solid var(--line);font-weight:600}.skip button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}.skip button:hover{color:var(--tan)}.warn{padding:12px 16px;border-radius:12px;background:var(--sky2);font-size:15px}
+.budget{padding:16px;border-radius:14px;background:var(--sky2);margin-bottom:24px}.budget label{font-weight:600}.bud{display:flex;align-items:center;gap:8px;margin-top:6px}.bud span{font:700 28px 'Barlow Condensed',sans-serif}.bud input{width:140px;font:700 22px Inter,sans-serif}.inb{color:var(--ok);font-weight:600;font-size:13px}.outb{color:var(--tan);font-weight:600;font-size:13px}
+.rrow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}.rrow .rd{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;line-height:1.1}.rrow .rd small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}.rrow .rm{min-width:0}.rrow .rm b{font-size:17px}.rrow .rm span{display:block;font-size:13px;color:var(--mute)}.rrow .rm span.new{display:inline-block;color:#fff;font-size:11px}.rrow .rp{text-align:right;white-space:nowrap}.rrow .rp b{display:block;font-size:20px;color:var(--tan)}.rrow .rp small{font-size:12px;color:var(--mute)}.racts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.new{font:700 11px Inter,sans-serif;color:#fff;background:var(--tan);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+@media(max-width:600px){.rrow{grid-template-columns:minmax(0,1fr) auto}.rrow .rd{grid-column:1/-1}}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+form .full{grid-column:1/-1}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--tan);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.ghost{background:transparent;color:var(--mute);border:1.5px solid var(--line);font-size:14px;min-height:36px;padding:0 10px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot{font-weight:700;color:var(--tan)}
+.ok{color:var(--ok);font-weight:600;font-size:13px}.ko{color:var(--tan);font-weight:600;font-size:13px}
+.costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.costs label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.empty{padding:20px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute)}
+.status{font-size:13px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}form,.costs{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.row{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Partenze del venerdì, rientro la domenica sera</h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="risultati">Risultati</button>
+    <button role="tab" data-tab="weekend">Weekend</button>
+    <button role="tab" data-tab="offerte">Offerte</button>
+    <button role="tab" data-tab="mete">Mete</button>
+    <button role="tab" data-tab="costi">Costi auto</button>
+  </nav>
+  <div id="wkfilters">
+    <div class="filters">
+      <div class="f"><label>Aeroporti di partenza</label><div class="chips" id="origins"></div></div>
+      <div class="f"><label for="dest">Destinazione</label><select id="dest"></select></div>
+      <div class="f"><label for="custom">Altro codice IATA</label><input id="custom" maxlength="3" placeholder="es. SVQ" style="width:120px;text-transform:uppercase"></div>
+      <div class="f"><label for="from">Dal</label><input type="date" id="from"></div>
+    </div>
+    <div class="f" style="margin-top:16px"><label>Mese</label><div class="chips scroll" id="months"></div></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band panel" data-panel="risultati"><div class="wrap">
+  <h2>Voli trovati dalla ricerca automatica</h2>
+  <p class="lede" id="risinfo" style="margin:0 0 14px">Caricamento…</p>
+  <div class="filters" style="margin:0 0 16px">
+    <div class="f"><label for="rmese" style="color:var(--mute)">Mese</label><select id="rmese"><option value="">Tutti</option></select></div>
+    <div class="f"><label for="raero" style="color:var(--mute)">Da</label><select id="raero"><option value="">Tutti</option><option>TRN</option><option>MXP</option><option>CUF</option></select></div>
+    <div class="f"><label for="rcerca" style="color:var(--mute)">Cerca meta</label><input id="rcerca" placeholder="es. Catania" style="width:180px"></div>
+  </div>
+  <div id="rislist"></div>
+  <p class="note">Prezzi letti al momento della ricerca: verifica sempre sul sito prima di prenotare. "Orari da verificare": Google non fornisce gli orari, controlla che l'andata sia venerdì dopo le 14 e il ritorno domenica dopo le 17.</p>
+</div></section>
+
+<section class="band panel" data-panel="weekend"><div class="wrap">
+  <div class="board" id="board"></div>
+  <p class="note">Bagaglio: solo l'accessorio gratuito sotto il sedile, niente trolley né stiva. Confronta sempre la tariffa base, senza aggiunte. Orari: nei siti imposta andata venerdì dopo le 14:00 (meglio dalle 18:00) e ritorno domenica dopo le 17:00, i link non possono passarli. Il venerdì conta come giorno di ferie. Le rotte suggerite non sono tutte servite da ogni aeroporto: Cuneo ha pochissimi voli, se la ricerca è vuota non c'è la rotta.</p>
+</div></section>
+
+<section class="band panel" data-panel="offerte"><div class="wrap">
+  <div class="budget"><label for="budget">Budget volo andata + ritorno, a persona</label><div class="bud"><span>€</span><input id="budget" type="number" min="0" step="5" inputmode="numeric"></div><p class="note" style="margin:6px 0 0">Somma del volo di andata e di ritorno, a persona. Vale da Torino: da Malpensa e Cuneo si abbassa di quanto costano in più auto e parcheggio, così il totale del weekend resta lo stesso.</p><div id="budair" class="chips" style="margin-top:10px"></div><p class="note" style="margin:8px 0 0"><span id="budsum"></span></p></div>
+</div><div class="wrap grid2">
+  <div>
+    <h2>Salva un'offerta trovata</h2>
+    <form id="form">
+      <label>Weekend<select name="wk" id="fwk"></select></label>
+      <label>Partenza da<select name="orig" id="forig"></select></label>
+      <label>Destinazione (IATA)<input name="dest" maxlength="3" required placeholder="BCN" style="text-transform:uppercase"></label>
+      <label>Compagnia<input name="air" placeholder="Ryanair"></label>
+      <label>Prezzo volo A/R a persona (€)<input name="price" type="number" min="0" step="1" required inputmode="numeric"></label>
+      <label>Persone<input name="pax" type="number" min="1" value="2"></label>
+      <label>Ora partenza venerdì<input name="tout" type="time"></label>
+      <label>Ora ritorno domenica<input name="tin" type="time"></label>
+      <label class="full">Note<input name="note" placeholder="tariffa base, solo accessorio sotto il sedile"></label>
+      <div class="full"><button class="btn" type="submit">Salva offerta</button> <span class="status" id="status"></span></div>
+    </form>
+  </div>
+  <div>
+    <h2>Offerte salvate, dalla più conveniente</h2>
+    <div id="offers"></div>
+  </div>
+</div></section>
+
+<section class="band panel" data-panel="mete"><div class="wrap" style="max-width:760px">
+  <h2>Mete escluse quest'anno</h2>
+  <p class="lede" style="margin:0 0 16px">Posti già visti o che non ti interessano. Spariscono dall'elenco delle destinazioni, non si possono salvare come offerta e te li ricordo sopra le ricerche "Ovunque", dove i siti li mostrano comunque.</p>
+  <form id="skipform" style="grid-template-columns:minmax(0,1fr) auto;align-items:end">
+    <label>Città o codice IATA<input id="skipin" list="destlist" placeholder="es. Danzica o GDN" autocomplete="off"></label>
+    <button class="btn" type="submit">Escludi</button>
+  </form>
+  <datalist id="destlist"></datalist>
+  <p class="status" id="skipmsg" style="min-height:20px"></p>
+  <div class="chips" id="skiplist"></div>
+</div></section>
+
+<section class="band panel" data-panel="costi"><div class="wrap">
+  <h2>Auto e parcheggio, per weekend</h2>
+  <p class="lede" style="margin:0 0 12px">Da Torino città, andata e ritorno, parcheggio da venerdì a domenica. Il costo è per auto: si divide tra chi viaggia. Auto: Maserati Grecale GT benzina, 10 km/l. Parcheggio a Caselle: P-C Low Cost, online. Valori di novembre 2026, modificabili.</p>
+  <div class="grid2">
+    <div>
+      <div class="costs" style="margin-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <label>Consumo (l/100 km)<input type="number" step="0.1" min="0" id="cons"></label>
+        <label>Benzina (€/l)<input type="number" step="0.01" min="0" id="fuel"></label>
+      </div>
+      <div class="scroll"><table id="cartab"></table></div>
+    </div>
+    <div id="breakeven"></div>
+  </div>
+</div></section>
+</main>
+
+<script>
+{
+const ORIG=[{c:'TRN',n:'Torino'},{c:'MXP',n:'Malpensa'},{c:'CUF',n:'Cuneo'}];
+const DEST=[['*','Ovunque (scopri le mete più economiche)'],['BCN','Barcellona'],['VLC','Valencia'],['MAD','Madrid'],['SVQ','Siviglia'],['LIS','Lisbona'],['OPO','Porto'],['LON','Londra (tutti)'],['DUB','Dublino'],['BRU','Bruxelles'],['AMS','Amsterdam'],['BER','Berlino'],['PRG','Praga'],['VIE','Vienna'],['BUD','Budapest'],['KRK','Cracovia'],['CPH','Copenaghen'],['ATH','Atene'],['MLA','Malta'],['TIA','Tirana'],['RAK','Marrakech'],['NAP','Napoli'],['BRI','Bari'],['CTA','Catania'],['PMO','Palermo'],['CAG','Cagliari']];
+const HOL={'2026-12-08':'Immacolata','2026-12-24':'Vigilia','2026-12-25':'Natale','2026-12-26':'S. Stefano','2026-12-31':'Capodanno','2027-01-01':'Capodanno','2027-01-06':'Epifania','2027-03-28':'Pasqua','2027-03-29':'Pasquetta','2027-04-25':'Liberazione','2027-05-01':'1 maggio','2027-06-02':'Festa della Repubblica','2027-08-15':'Ferragosto','2027-11-01':'Ognissanti','2027-12-08':'Immacolata'};
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const CAR0={cons:10,fuel:1.95,TRN:{km:32,toll:0,park:30,extra:5},MXP:{km:270,toll:28.6,park:30,extra:3},CUF:{km:150,toll:13.4,park:35,extra:10}};
+const st=Object.assign({orig:['TRN','MXP','CUF'],dest:'*',custom:'',nw:999,month:'all',budget:100,from:'2027-03-05'},ls.get('wk-prefs-v3',{}));
+{const sv=st.car||{};st.car=JSON.parse(JSON.stringify(CAR0));if(!st.from||st.from<'2027-03-05')st.from='2027-03-05';if(sv.cons)st.car.cons=sv.cons;if(sv.fuel)st.car.fuel=sv.fuel;for(const c of ['TRN','MXP','CUF'])Object.assign(st.car[c],sv[c]||{});}
+const fuelCost=c=>st.car[c].km*st.car.cons/100*st.car.fuel;
+const parkCost=(c,d=3)=>(+st.car[c].park||0)+(+st.car[c].extra||0)*Math.max(0,d-3);
+const carCost=(c,d=3)=>Math.round(fuelCost(c)+(+st.car[c].toll||0)+parkCost(c,d));
+if(!Array.isArray(st.skip))st.skip=[{c:'AMS',n:'Amsterdam'},{c:'GDN',n:'Danzica'}];
+const NAMES=Object.fromEntries(DEST.filter(d=>d[0]!=='*').map(([c,n])=>[c,n]).concat([['GDN','Danzica'],['EIN','Eindhoven'],['RTM','Rotterdam']]));
+const skipped=c=>st.skip.some(x=>x.c===c);const skipNames=()=>st.skip.map(x=>x.n).join(', ');
+let offers=ls.get('wk-offers',[]);let prefRef=null;let col=null;
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const yy=d=>String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate());
+const lbl=d=>d.getDate()+' '+MESI[d.getMonth()];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PONTI={'2027-03-26':{a:'2027-03-26',b:'2027-03-29',t:'Pasqua: rientro lunedì di Pasquetta',fe:1},'2027-06-04':{a:'2027-06-02',b:'2027-06-06',t:'2 giugno: parti mercoledì',fe:2},'2027-10-29':{a:'2027-10-29',b:'2027-11-01',t:'Ognissanti: rientro lunedì 1 novembre',fe:1},'2027-12-10':{a:'2027-12-08',b:'2027-12-12',t:'Immacolata: parti mercoledì 8',fe:2}};
+const pnDays=p=>Math.round((D8(p.b)-D8(p.a))/864e5)+1;
+const D8=s=>new Date(s+'T12:00:00');const GG=['dom','lun','mar','mer','gio','ven','sab'];const gl=d=>GG[d.getDay()]+' '+lbl(d);
+const BLOCK=[{a:'2027-05-07',b:'2027-05-09',why:'Sei ad Amsterdam'}];
+function excl(f,s){const A=iso(f),B=iso(s);for(const x of BLOCK)if(A<=x.b&&B>=x.a)return x.why;if(f.getMonth()===7||s.getMonth()===7)return 'Agosto: vacanze';return ''}
+function weekends(n){const out=[];const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+1);let d=new Date((st.from||'2027-03-05')+'T12:00:00');if(isNaN(d)||d<t)d=t;d.setDate(d.getDate()+(5-d.getDay()+7)%7);
+  const all=n>=999,end='2027-12-23';let ok=0;
+  for(let i=0;i<400;i++){const f=new Date(d);f.setDate(d.getDate()+7*i);if(iso(f)>end||(!all&&ok>=n))break;const s=new Date(f);s.setDate(f.getDate()+2);
+    const hol=[];for(let k=-1;k<=3;k++){const x=new Date(f);x.setDate(f.getDate()+k);if(HOL[iso(x)])hol.push(HOL[iso(x)])}
+    const ex=excl(f,s);if(!ex)ok++;out.push({f,s,id:iso(f),hol:[...new Set(hol)],ex,pn:PONTI[iso(f)]})}return out}
+function dest(){const c=(st.custom||'').trim().toUpperCase();return /^[A-Z]{3}$/.test(c)?c:st.dest}
+function links(o,w,pa,pb){const D=dest(),a=pa||iso(w.f),b=pb||iso(w.s),F=D8(a),S=D8(b);
+  const g=D==='*'?`https://www.google.com/travel/explore?q=${encodeURIComponent(`flights from ${o} on ${a} through ${b}`)}`:`https://www.google.com/travel/flights?hl=it&q=${encodeURIComponent(`Flights from ${o} to ${D} on ${a} through ${b}`)}`;
+  const sk=D==='*'?`https://www.skyscanner.it/trasporti/voli-da/${o.toLowerCase()}/${yy(F)}/${yy(S)}/`:`https://www.skyscanner.it/trasporti/voli/${o.toLowerCase()}/${D.toLowerCase()}/${yy(F)}/${yy(S)}/`;
+  const L=[['Google Voli',g],['Skyscanner',sk]];
+  if(D!=='*'&&D!=='LON')L.push(['Ryanair',`https://www.ryanair.com/it/it/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=${a}&dateIn=${b}&isReturn=true&originIata=${o}&destinationIata=${D}`]);
+  return L.map(([t,u])=>`<a class="go" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}
+const oDays=o=>o.pn&&PONTI[o.wk]?pnDays(PONTI[o.wk]):3;
+const budFor=(c,d=3,pax=2)=>Math.floor(+st.budget-Math.max(0,carCost(c,d)-carCost('TRN',d))/Math.max(1,pax));
+const oBud=o=>budFor(o.orig,oDays(o),+o.pax||2);
+const inBud=o=>!(+st.budget>0)||(+o.price||0)<=oBud(o);const budTag=o=>+st.budget>0?(inBud(o)?`<br><span class="inb">nel budget ✓ (max € ${oBud(o)})</span>`:`<br><span class="outb">+€ ${Math.round(o.price-oBud(o))} oltre il budget ${esc(o.orig)} (€ ${oBud(o)})</span>`):'';
+const total=o=>Math.round((+o.price||0)*(+o.pax||2)+(st.car[o.orig]?carCost(o.orig,oDays(o)):0));
+const rule=o=>{const r=[];const fri=!(o.pn&&PONTI[o.wk]&&D8(PONTI[o.wk].a).getDay()!==5);
+  if(o.tout&&fri)r.push(o.tout>='18:00'?'<span class="ok">partenza sera ✓</span>':o.tout>='14:00'?'<span class="ok">dopo pranzo ✓</span>':'<span class="ko">parte prima delle 14</span>');
+  if(o.tin)r.push(o.tin>='17:00'?'<span class="ok">rientro sera ✓</span>':'<span class="ko">rientro prima delle 17</span>');return r.join('<br>')};
+function save(){ls.set('wk-prefs-v3',st)}
+function renderTop(){
+  $('#origins').innerHTML=ORIG.map(o=>`<button class="chip" data-o="${o.c}" aria-pressed="${st.orig.includes(o.c)}">${o.c} · ${o.n}</button>`).join('');
+  if(skipped(st.dest))st.dest='*';
+  $('#dest').innerHTML=DEST.filter(d=>!skipped(d[0])).map(([c,n])=>`<option value="${c}"${c===st.dest?' selected':''}>${n}${c==='*'?'':' · '+c}</option>`).join('');
+  $('#custom').value=st.custom||'';$('#from').value=st.from;renderMonths();renderSkip();
+  $('#cons').value=st.car.cons;$('#fuel').value=st.car.fuel;
+  $('#cartab').innerHTML=`<thead><tr><th>Aeroporto</th><th style="text-align:right">km A/R</th><th style="text-align:right">Pedaggi A/R</th><th style="text-align:right">Parcheggio ven–dom</th><th style="text-align:right">Giorno in più</th></tr></thead><tbody>${ORIG.map(o=>`<tr><td><b>${o.c}</b> ${o.n}${o.c==='TRN'?'<br><small style="color:var(--mute)">P-C Low Cost, online</small>':''}</td>${['km','toll','park','extra'].map(k=>`<td class="n"><input type="number" min="0" step="0.1" data-c="${o.c}" data-k="${k}" value="${st.car[o.c][k]}" style="width:84px;text-align:right"></td>`).join('')}</tr>`).join('')}</tbody>`;
+  renderCar();
+  $('#forig').innerHTML=ORIG.map(o=>`<option>${o.c}</option>`).join('')}
+function renderMonths(){const W=weekends(999);const ms=[...new Set(W.filter(w=>!w.ex).map(w=>w.f.getMonth()))];const M=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  if(st.month!=='all'&&!ms.includes(+st.month))st.month='all';$('#months').innerHTML=[`<button class="chip" data-m="all" aria-pressed="${st.month==='all'}">Tutti</button>`,...ms.map(m=>`<button class="chip" data-m="${m}" aria-pressed="${String(st.month)===String(m)}">${M[m]}</button>`)].join('')}
+function renderSkip(){$('#destlist').innerHTML=Object.entries(NAMES).filter(([c])=>!skipped(c)).map(([c,n])=>`<option value="${n}">${c}</option>`).join('');
+  $('#skiplist').innerHTML=st.skip.length?st.skip.map(x=>`<span class="skip">${esc(x.n)}${x.n!==x.c?` · ${esc(x.c)}`:''}<button type="button" data-unskip="${esc(x.c)}" aria-label="Riammetti ${esc(x.n)}">×</button></span>`).join(''):'<div class="empty">Nessuna meta esclusa.</div>'}
+function renderBoard(){const W0=weekends(999);const W=st.month==='all'?W0:W0.filter(w=>w.f.getMonth()===+st.month);const D=dest();
+  $('#fwk').innerHTML=W0.filter(w=>!w.ex).map(w=>`<option value="${w.id}">ven ${lbl(w.f)} → dom ${lbl(w.s)}</option>`+(w.pn?`<option value="${w.id}|p">Ponte ${gl(D8(w.pn.a))} → ${gl(D8(w.pn.b))}</option>`:'')).join('');
+  $('#board').innerHTML=(+st.budget>0?`<div class="warn">Budget voli andata + ritorno a persona: <b>TRN € ${budFor('TRN')}</b> · MXP € ${budFor('MXP')} · CUF € ${budFor('CUF')}. Sui siti ordina per prezzo e scarta quello che supera.</div>`:'')+(D==='*'&&st.skip.length?`<div class="warn">Nei risultati "Ovunque" salta: <b>${esc(skipNames())}</b>.</div>`:'')+(skipped(D)?`<div class="warn"><b>${esc(D)}</b> è tra le mete escluse.</div>`:'')+W.map((w,i)=>{if(w.ex){if(i&&W[i-1].ex===w.ex)return '';const last=W.slice(i).find((x,j,a)=>!a[j+1]||a[j+1].ex!==w.ex);return `<div class="row off"><div class="when">${lbl(w.f)} → ${lbl(last.s)}</div><div class="offwhy">${esc(w.ex)} · weekend escluso dalla ricerca</div></div>`}const mine=offers.filter(o=>o.wk===w.id&&(D==='*'||o.dest===D));const b=mine.sort((x,y)=>total(x)-total(y))[0];
+    return `<div class="row"><div class="when">${lbl(w.f)} → ${lbl(w.s)}<small>ven ${iso(w.f)} · dom ${iso(w.s)}</small>${w.pn?`<span class="tag ponte">Ponte · ${esc(w.pn.t)}<br>${gl(D8(w.pn.a))} → ${gl(D8(w.pn.b))} · ${pnDays(w.pn)} giorni · ${w.pn.fe} ${w.pn.fe>1?'giorni':'giorno'} di ferie</span>`:w.hol.length?`<span class="tag">Festivo vicino: ${esc(w.hol.join(', '))}, prezzi più alti</span>`:''}${b?`<div class="best">Miglior salvato: ${esc(b.dest)} da ${esc(b.orig)}, € ${total(b)} totali${inBud(b)?'':' (volo oltre budget)'}</div>`:''}</div>
+    <div class="origins">${st.orig.length?st.orig.map(o=>`${w.pn?`<div class="orig"><span class="code" style="color:var(--tan)">${o}</span><span class="pl">Ponte</span>${links(o,w,w.pn.a,w.pn.b)}</div>`:''}<div class="orig"><span class="code">${o}</span>${w.pn?'<span class="pl">Ven–dom</span>':''}${links(o,w)}${(()=>{const m=mine.filter(x=>x.orig===o).sort((a,b)=>total(a)-total(b))[0];return m?`<span class="tot">€ ${total(m)} totali (${esc(m.dest)})</span>`:''})()}</div>`).join(''):'<div class="empty">Seleziona almeno un aeroporto.</div>'}</div></div>`}).join('')}
+function renderBudAir(){const b=+st.budget;if(!(b>0)){$('#budair').innerHTML='';return}const tot=Math.round(b*2+carCost('TRN'));
+  $('#budair').innerHTML=ORIG.map(o=>`<span class="skip" style="padding-right:14px">${o.c} · max € ${budFor(o.c)} a persona</span>`).join('')+`<span class="note" style="align-self:center">In 2, weekend ven–dom: al massimo circa € ${tot} tra voli, carburante, pedaggi e parcheggio.</span>`}
+function renderOffers(){renderBudAir();if(document.activeElement!==$('#budget'))$('#budget').value=st.budget;const nb=offers.filter(inBud).length;$('#budsum').textContent=offers.length?nb===1?`1 offerta su ${offers.length} è nel budget.`:`${nb} offerte su ${offers.length} sono nel budget.`:'';const W=Object.fromEntries(weekends(60).map(w=>[w.id,w]));
+  const list=[...offers].sort((a,b)=>total(a)-total(b));
+  $('#offers').innerHTML=list.length?`<div class="scroll"><table class="stack"><thead><tr><th>Weekend</th><th>Tratta</th><th>Orari</th><th>Compagnia</th><th style="text-align:right">Volo</th><th style="text-align:right">Totale</th><th>Note</th><th></th></tr></thead><tbody>${list.map(o=>{const w=W[o.wk];
+    return `<tr><td>${o.pn&&w&&w.pn?'Ponte '+lbl(D8(w.pn.a))+' → '+lbl(D8(w.pn.b)):w?lbl(w.f)+' → '+lbl(w.s):esc(o.wk)}</td><td>${esc(o.orig)} → ${esc(o.dest)}</td><td>${esc(o.tout||'–')} / ${esc(o.tin||'–')}<br>${rule(o)}</td><td>${esc(o.air)}</td><td class="n">€ ${esc(o.price)}${budTag(o)}</td><td class="n tot">€ ${total(o)}</td><td>${esc(o.note)}${` · ${+o.pax||2} pers.`}</td><td><button class="ghost" data-del="${esc(o.id)}">Elimina</button></td></tr>`}).join('')}</tbody></table></div><p class="note">Totale = volo a persona × persone + auto e parcheggio (una volta per auto).</p>`
+    :'<div class="empty">Nessuna offerta salvata. Apri una ricerca dal tabellone e salva qui i prezzi migliori.</div>'}
+function renderCar(){const t=Object.fromEntries(ORIG.map(o=>[o.c,carCost(o.c)]));
+  const rows=ORIG.map(o=>`<div class="orig" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span><b>${o.c}</b> carburante € ${Math.round(fuelCost(o.c))} + pedaggi € ${Math.round(st.car[o.c].toll)} + parcheggio € ${Math.round(st.car[o.c].park)}</span><span class="tot">€ ${t[o.c]}</span></div>`).join('');
+  const be=['MXP','CUF'].map(c=>{const d=t[c]-t.TRN;return `<tr><td>${c} invece di TRN</td>${[2,3,4].map(p=>`<td class="n">${d>0?'−€ '+Math.ceil(d/p):'sempre'}</td>`).join('')}</tr>`}).join('');
+  $('#breakeven').innerHTML=rows+`<p class="note">Ponti: parcheggio + giorno in più per ogni giorno oltre i 3. Ponte di 4 giorni: TRN € ${carCost('TRN',4)}, MXP € ${carCost('MXP',4)}, CUF € ${carCost('CUF',4)}. Di 5 giorni: TRN € ${carCost('TRN',5)}, MXP € ${carCost('MXP',5)}, CUF € ${carCost('CUF',5)}.</p><p style="margin:14px 0 6px;font-weight:600">Quanto deve costare in meno il volo, a persona, perché convenga</p><div class="scroll"><table><thead><tr><th></th><th style="text-align:right">2 pers.</th><th style="text-align:right">3</th><th style="text-align:right">4</th></tr></thead><tbody>${be}</tbody></table></div><p class="note">Non conta il tempo: Malpensa aggiunge circa 2 ore di guida tra andata e ritorno rispetto a Caselle.</p>`}
+let ris=null;
+function renderRis(){const box=$('#rislist');
+  if(!ris||!Array.isArray(ris.voli)){$('#risinfo').textContent=ris===false?'Risultati non disponibili al momento: riprova più tardi.':'Nessun risultato caricato per ora.';box.innerHTML='';return}
+  const mesi=[...new Set(ris.voli.map(v=>v.dal.slice(0,7)))].sort();const sel=$('#rmese').value;
+  $('#rmese').innerHTML='<option value="">Tutti</option>'+mesi.map(m=>`<option value="${m}"${m===sel?' selected':''}>${['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'][+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join('');
+  const fa=$('#raero').value,q=$('#rcerca').value.trim().toLowerCase();
+  const L=ris.voli.filter(v=>(!$('#rmese').value||v.dal.startsWith($('#rmese').value))&&(!fa||v.aeroporto===fa)&&(!q||String(v.citta).toLowerCase().includes(q)||String(v.meta).toLowerCase().includes(q))&&!skipped(v.meta)).sort((a,b)=>a.totale-b.totale);
+  $('#risinfo').textContent=`Ricerca del ${esc(ris.aggiornato||'')}: ${ris.voli.length} voli nel budget${ris.fonte?' · '+ris.fonte:''}. Ordinati dal totale più basso (volo × persone + auto e parcheggio).`;
+  box.innerHTML=L.length?L.map((v,i)=>{const d1=D8(v.dal),d2=D8(v.al);const link=/^https:\/\//.test(v.link||'')?v.link:(v.compagnia==='Ryanair'?`https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=${encodeURIComponent(v.dal)}&dateIn=${encodeURIComponent(v.al)}&isReturn=true&originIata=${encodeURIComponent(v.aeroporto)}&destinationIata=${encodeURIComponent(v.meta)}`:`https://www.google.com/travel/flights?hl=it&curr=EUR&q=${encodeURIComponent(`Flights from ${v.aeroporto} to ${v.meta} on ${v.dal} through ${v.al} nonstop`)}`);
+    return `<div class="rrow"><div class="rd">${gl(d1)} → ${gl(d2)}${v.ponte?`<small>Ponte ${esc(v.ponte)}</small>`:''}</div>
+    <div class="rm"><b>${esc(v.citta)}</b> ${esc(v.meta)}${v.novita?`<span class="new">${esc(v.novita)}</span>`:''}<span>da ${esc(v.aeroporto)} · ${esc(v.compagnia)} · ${v.andata?esc(v.andata)+' / '+esc(v.ritorno):'orari da verificare'}</span></div>
+    <div class="rp"><b>€ ${esc(v.totale)}</b><small>volo € ${esc(Math.round(v.prezzo))} a pers.</small></div>
+    <div class="racts">${link?`<a class="go" href="${esc(link)}" target="_blank" rel="noopener">Prenota / verifica</a>`:''}${offers.some(o=>o.orig===v.aeroporto&&o.dest===v.meta&&o.wk===(v.tipo==='ponte'?v.viaggio:v.dal))?'<button class="ghost" disabled>Salvata ✓</button>':`<button class="ghost" data-salva="${i}">Salva nelle offerte</button>`}</div></div>`}).join(''):'<div class="empty">Nessun volo con questi filtri.</div>';
+  box._list=L}
+$('#rislist').addEventListener('click',async e=>{const b=e.target.closest('[data-salva]');if(!b)return;const v=$('#rislist')._list[+b.dataset.salva];if(!v)return;
+  const o={id:'o'+Date.now().toString(36),wk:v.tipo==='ponte'?v.viaggio:v.dal,orig:v.aeroporto,dest:v.meta,air:v.compagnia,price:String(Math.round(v.prezzo)),pax:String(st.pax||2),tout:v.andata||'',tin:v.ritorno||'',note:'dalla ricerca automatica',at:new Date().toISOString()};if(v.tipo==='ponte')o.pn=true;
+  offers.push(o);persistLocal();render();b.textContent='Salvata ✓';b.disabled=true;if(col){try{await col.doc(o.id).set(o)}catch{}}});
+['#rmese','#raero'].forEach(s=>$(s).addEventListener('change',renderRis));$('#rcerca').addEventListener('input',renderRis);
+function render(){renderBoard();renderOffers();renderRis()}
+renderTop();render();
+$('#origins').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const c=b.dataset.o;st.orig=st.orig.includes(c)?st.orig.filter(x=>x!==c):[...st.orig,c].sort((a,b)=>ORIG.findIndex(o=>o.c===a)-ORIG.findIndex(o=>o.c===b));b.setAttribute('aria-pressed',st.orig.includes(c));save();renderBoard()});
+$('#dest').addEventListener('change',e=>{st.dest=e.target.value;st.custom='';$('#custom').value='';save();renderBoard()});
+$('#custom').addEventListener('input',e=>{st.custom=e.target.value.toUpperCase();save();renderBoard()});
+$('#from').addEventListener('change',e=>{st.from=e.target.value||'2027-03-05';save();renderMonths();render()});
+$('#months').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.month=b.dataset.m;save();renderMonths();renderBoard()});
+function saveSkip(){save();renderTop();renderBoard();if(prefRef){try{prefRef.set({list:st.skip,budget:st.budget})}catch{}}}
+$('#skipform').addEventListener('submit',e=>{e.preventDefault();const v=$('#skipin').value.trim();if(!v)return;const up=v.toUpperCase();
+  let c=Object.keys(NAMES).find(k=>k===up)||Object.entries(NAMES).find(([k,n])=>n.toLowerCase()===v.toLowerCase())?.[0];
+  if(!c&&/^[A-Z]{3}$/.test(up))c=up;if(!c){$('#skipmsg').textContent='Non la trovo: scrivi il codice IATA a 3 lettere (es. GDN).';return}
+  if(skipped(c)){$('#skipmsg').textContent=`${NAMES[c]||c} è già esclusa.`;return}
+  st.skip.push({c,n:NAMES[c]||c});$('#skipin').value='';$('#skipmsg').textContent=`${NAMES[c]||c} esclusa.`;saveSkip()});
+$('#skiplist').addEventListener('click',e=>{const b=e.target.closest('[data-unskip]');if(!b)return;const c=b.dataset.unskip;st.skip=st.skip.filter(x=>x.c!==c);$('#skipmsg').textContent=`${NAMES[c]||c} di nuovo tra le mete.`;saveSkip()});
+const TABS=['risultati','weekend','offerte','mete','costi'];function showTab(){let t=(location.hash||'').slice(1);if(!TABS.includes(t))t='risultati';document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.panel!==t);$('#wkfilters').hidden=t!=='weekend'}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.tab)}catch{location.hash=b.dataset.tab}showTab()});addEventListener('hashchange',showTab);showTab();
+$('#cartab').addEventListener('input',e=>{const {c,k}=e.target.dataset;if(!c)return;st.car[c][k]=+e.target.value||0;save();renderCar();render()});
+$('#cons').addEventListener('input',e=>{st.car.cons=+e.target.value||0;save();renderCar();render()});
+$('#fuel').addEventListener('input',e=>{st.car.fuel=+e.target.value||0;save();renderCar();render()});
+const status=t=>{$('#status').textContent=t};
+function persistLocal(){ls.set('wk-offers',offers)}
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const o=Object.fromEntries(f.entries());o.dest=String(o.dest).toUpperCase();if(skipped(o.dest)){status(`${NAMES[o.dest]||o.dest} è tra le mete escluse: riammettila nella scheda Mete escluse per salvarla.`);return}if(String(o.wk).endsWith('|p')){o.wk=o.wk.slice(0,-2);o.pn=true}o.id='o'+Date.now().toString(36);const over=+st.budget>0&&!inBud(o);o.at=new Date().toISOString();
+  offers.push(o);persistLocal();render();e.target.reset();
+  if(col){try{await col.doc(o.id).set(o);status('Salvata e sincronizzata.'+(over?' Attenzione: oltre il budget.':''))}catch{status('Salvata solo su questo dispositivo.')}}else status('Salvata su questo dispositivo.'+(over?' Attenzione: oltre il budget.':''))});
+$('#budget').addEventListener('input',e=>{st.budget=+e.target.value||0;save();renderBoard();renderOffers();if(prefRef){try{prefRef.set({list:st.skip,budget:st.budget})}catch{}}});
+$('#offers').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;offers=offers.filter(o=>o.id!==id);persistLocal();render();
+  if(col){try{await col.doc(id).delete()}catch{}}});
+fetch('risultati.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.voli)){ris=d}else if(!ris){ris=false}renderRis()}).catch(()=>{if(!ris){ris=false;renderRis()}});
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
+(async()=>{try{if(!window.claude||!claude.use){return}const db=await claude.use('db');if(!db){return}col=db.collection('offers');
+  try{db.doc('risultati/ultimi').onSnapshot(s=>{const d=s&&typeof s.data==='function'?s.data():s;ris=d||null;renderRis()},()=>{ris=false;renderRis()})}catch{}
+  try{prefRef=db.doc('prefs/mete');const s=await prefRef.get();const d=s&&typeof s.data==='function'?s.data():s;if(d&&Array.isArray(d.list)){st.skip=d.list;if(+d.budget>0)st.budget=+d.budget;save();renderTop();renderBoard()}else prefRef.set({list:st.skip,budget:st.budget})}catch{prefRef=null}
+  const t=setTimeout(()=>status('Sincronizzazione non disponibile: salvo su questo dispositivo.'),10000);
+  col.onSnapshot(snap=>{clearTimeout(t);const docs=snap&&snap.docs?snap.docs:(Array.isArray(snap)?snap:[]);
+    const remote=docs.map(d=>typeof d.data==='function'?{id:d.id,...d.data()}:d);
+    const ids=new Set(remote.map(r=>r.id));const pending=offers.filter(o=>!ids.has(o.id));
+    pending.forEach(o=>{try{col.doc(o.id).set(o)}catch{}});
+    offers=[...remote,...pending];persistLocal();render();status('Offerte sincronizzate.')},()=>{clearTimeout(t);status('Sincronizzazione non disponibile: salvo su questo dispositivo.')})}catch{}})();
+}
+</script>
+</body>
+</html>

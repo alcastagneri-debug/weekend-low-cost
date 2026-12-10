@@ -1,0 +1,16 @@
+{
+  "name": "Weekend low cost Torino",
+  "short_name": "Weekend",
+  "description": "Weekend low cost da Torino, Malpensa e Cuneo: voli trovati ogni mattina, offerte e costi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d5fe0",
+  "theme_color": "#1d5fe0",
+  "lang": "it",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
