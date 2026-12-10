@@ -1,0 +1,123 @@
+{
+  "periodo": {
+    "dal": "2027-03-05",
+    "ultimo_venerdi": "2027-12-17"
+  },
+  "weekend_esclusi": [
+    {
+      "venerdi": "2027-05-07",
+      "motivo": "Amsterdam"
+    }
+  ],
+  "mesi_esclusi": [
+    8
+  ],
+  "ponti": [
+    {
+      "nome": "Pasqua",
+      "venerdi": "2027-03-26",
+      "partenza": "2027-03-26",
+      "ritorno": "2027-03-29"
+    },
+    {
+      "nome": "2 giugno",
+      "venerdi": "2027-06-04",
+      "partenza": "2027-06-02",
+      "ritorno": "2027-06-06"
+    },
+    {
+      "nome": "Ognissanti",
+      "venerdi": "2027-10-29",
+      "partenza": "2027-10-29",
+      "ritorno": "2027-11-01"
+    },
+    {
+      "nome": "Immacolata",
+      "venerdi": "2027-12-10",
+      "partenza": "2027-12-08",
+      "ritorno": "2027-12-12"
+    }
+  ],
+  "orari": {
+    "andata_venerdi_dalle": "14:00",
+    "andata_festivo_dalle": "00:00",
+    "ritorno_dalle": "17:00"
+  },
+  "aeroporti": [
+    "TRN",
+    "MXP",
+    "CUF"
+  ],
+  "mete_escluse": [
+    "AMS",
+    "GDN"
+  ],
+  "persone": 2,
+  "budget_volo_ar_a_persona_da_torino": 100,
+  "auto": {
+    "consumo_l_100km": 10,
+    "benzina_euro_litro": 1.95,
+    "TRN": {
+      "km_ar": 32,
+      "pedaggi_ar": 0,
+      "parcheggio_3_giorni": 30,
+      "giorno_in_piu": 5
+    },
+    "MXP": {
+      "km_ar": 270,
+      "pedaggi_ar": 28.6,
+      "parcheggio_3_giorni": 30,
+      "giorno_in_piu": 3
+    },
+    "CUF": {
+      "km_ar": 150,
+      "pedaggi_ar": 13.4,
+      "parcheggio_3_giorni": 35,
+      "giorno_in_piu": 10
+    }
+  },
+  "email": {
+    "invia_anche_senza_novita": true,
+    "max_righe": 40
+  },
+  "google": {
+    "attivo": true,
+    "aeroporti": [
+      "TRN",
+      "MXP",
+      "CUF"
+    ],
+    "fasce": [
+      {
+        "nome": "vicini",
+        "viaggi": 3,
+        "ogni_giorni": 1
+      },
+      {
+        "nome": "medi",
+        "viaggi": 9,
+        "ogni_giorni": 3
+      },
+      {
+        "nome": "lontani",
+        "viaggi": 99,
+        "ogni_giorni": 14
+      }
+    ],
+    "limite_mensile": 245,
+    "mete": [
+      "BIO",
+      "VLC",
+      "MAD",
+      "LTN",
+      "LGW",
+      "BUD",
+      "WAW",
+      "OTP",
+      "TIA",
+      "NAP",
+      "CTA",
+      "PMO"
+    ]
+  }
+}
