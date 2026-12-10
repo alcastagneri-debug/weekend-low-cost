@@ -1,0 +1,41 @@
+name: Ricerca weekend low cost
+
+on:
+  schedule:
+    # Ogni giorno alle 05:17 UTC (06:17 in inverno, 07:17 in estate, ora italiana)
+    - cron: "17 5 * * *"
+  workflow_dispatch: {}   # pulsante "Run workflow" per lanciarla a mano
+
+permissions:
+  contents: write         # serve per salvare stato.json e confrontare con il giorno dopo
+
+concurrency:
+  group: ricerca
+  cancel-in-progress: false
+
+jobs:
+  ricerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cerca i voli e manda l'email
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python scan.py
+
+      - name: Salva lo stato per il confronto di domani
+        run: |
+          git config user.name "ricerca-automatica"
+          git config user.email "ricerca-automatica@users.noreply.github.com"
+          git add stato.json ultimi_risultati.json quota_google.json
+          git diff --cached --quiet || git commit -m "Ricerca del $(date +%F)"
+          git push
