@@ -294,6 +294,11 @@ def ricerca_google(cfg, oggi, quota, fetch=cerca_google, key=None):
             continue
         giorni = (v["ritorno"] - v["partenza"]).days + 1
         tariffe, link = leggi_google(data)
+        grezzi = len((data.get("best_flights") or []) + (data.get("other_flights") or []))
+        minimi = sorted((t["prezzo"], t["partenza_da"], t["meta"], t.get("compagnia", "")) for t in tariffe)[:3]
+        print(f"  Google {v['id']} {v['tipo']}: {grezzi} voli trovati, più economici: "
+              + (", ".join(f"{a}>{m} {c} €{p:.0f}" for p, a, m, c in minimi) or "nessuno")
+              + (f" ({data['error']})" if data.get("error") else ""))
         for t in tariffe:
             a = t.pop("partenza_da")
             if a not in cfg["auto"]:
