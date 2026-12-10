@@ -3,7 +3,7 @@
 Ogni mattina verso le 6–7 il programma fa due ricerche.
 
 - **Ryanair, gratis:** tutti i weekend dal 5 marzo al 17–19 dicembre 2027, da Torino, Malpensa e Cuneo.
-- **Altre compagnie con Google Voli** (Wizz Air, easyJet, Volotea, Vueling…): da Torino, Malpensa e Cuneo nella stessa ricerca, con il piano gratuito di SerpApi. Tutti i weekend fino a dicembre, con una frequenza che dipende dalla distanza: i 3 più vicini ogni giorno, i 9 successivi ogni 3 giorni, tutti gli altri ogni 14 giorni. In totale circa 240 ricerche al mese.
+- **Altre compagnie con Google Voli** (Wizz Air, easyJet, Volotea, Vueling…): da Torino, con il piano gratuito di SerpApi (funzione Google Travel Explore: una ricerca per weekend trova il volo diretto più economico verso ogni meta). Tutti i weekend fino a dicembre, con una frequenza che dipende dalla distanza: i 3 più vicini ogni giorno, i 9 successivi ogni 3 giorni, tutti gli altri ogni 14 giorni. In totale circa 240 ricerche al mese.
 
 Poi ti manda un'email con i voli che rientrano nel budget, mettendo in cima le offerte nuove e i ribassi.
 La prima email segna tutto come "nuova": dal secondo giorno vedi solo le vere novità in cima.
@@ -78,15 +78,15 @@ Apri `config.json` su GitHub, premi la matita, modifica e premi **Commit changes
 - `budget_volo_ar_a_persona_da_torino`: il budget.
 - `weekend_esclusi`, `mesi_esclusi`, `ponti`: le date.
 - `auto`: consumi, pedaggi e parcheggi. I budget di Malpensa e Cuneo si ricalcolano da soli.
-- `google.aeroporti`: gli aeroporti di partenza per Google Voli, tutti nella stessa ricerca.
-- `google.mete`: le mete cercate su Google Voli (codici aeroporto). Una ricerca copre tutte le mete insieme, quindi aggiungerne non consuma ricerche in più.
+- `google.aeroporti`: gli aeroporti di partenza per Google Voli. Ognuno costa una ricerca in più per weekend: con TRN, MXP e CUF le ricerche triplicano.
+- `google.mete`: le mete da mostrare per Google Voli. Con `google.solo_mete_scelte` a `false` mostra tutte le mete trovate. Le mete non consumano ricerche.
 - `google.fasce`: quanti weekend per fascia e ogni quanti giorni cercarli. Ricerche al giorno = somma di (viaggi ÷ ogni_giorni). Oggi: 3 ÷ 1 + 9 ÷ 3 + 28 ÷ 14 = 8, circa 240 al mese. Tienile sotto 8 per restare nel piano gratuito.
 - `email.invia_anche_senza_novita`: metti `false` se vuoi l'email solo quando c'è qualcosa di nuovo.
 
 ## Limiti da sapere
 
 - **Ryanair.** Usa il motore tariffe pubblico del sito Ryanair, che non è un servizio ufficiale per programmi esterni. Ryanair può cambiarlo o bloccarlo senza preavviso.
-- **Google Voli.** Copre Torino, Malpensa e Cuneo con tutti i weekend (i più lontani controllati ogni 14 giorni), solo voli diretti, e mostra l'orario di andata: il volo di ritorno lo scegli aprendo il link (la ricerca chiede già il rientro dalle 17:00).
+- **Google Voli.** Copre Torino con tutti i weekend (i più lontani controllati ogni 14 giorni), solo voli diretti. Non fornisce gli orari: nel riepilogo compare "da verificare" e il link apre Google Voli con le date giuste, dove controlli che l'andata sia venerdì dopo le 14 e il ritorno domenica dopo le 17.
 - **Prezzi da verificare.** Il prezzo è quello mostrato al momento della ricerca: controlla sempre sul sito prima di prenotare.
 - **Budget di Torino.** Sono 100 € per andata e ritorno a persona. Il link "Prenota" apre la ricerca per 2 adulti.
 - **Durata delle ricerche.** Ogni giorno fa circa 140 ricerche, distanziate di un secondo, quindi ci mette qualche minuto.

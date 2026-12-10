@@ -83,10 +83,9 @@
   "google": {
     "attivo": true,
     "aeroporti": [
-      "TRN",
-      "MXP",
-      "CUF"
+      "TRN"
     ],
+    "solo_mete_scelte": true,
     "fasce": [
       {
         "nome": "vicini",

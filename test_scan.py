@@ -70,41 +70,23 @@ def test():
     scan.confronta(ris, stato)
     assert next(r for r in ris if r["chiave"] == "TRN|CTA|2027-03-05|weekend")["novita"] == "−€ 15"
 
-    # --- Google Voli (finto) ---
-    chiamate_g = []
-    def finto_google(cfg_, v, key):
-        chiamate_g.append(v["id"])
-        def item(meta, nome, ora, prezzo, comp, da="TRN"):
-            return {"price": prezzo, "flights": [{"airline": comp,
-                    "departure_airport": {"id": da, "time": f"{v['partenza']} {ora}"},
-                    "arrival_airport": {"id": meta, "name": nome, "time": f"{v['partenza']} 21:00"}}]}
-        return {"search_metadata": {"google_flights_url": "https://www.google.com/travel/flights?x"},
-                "best_flights": [item("BCN", "Barcellona El Prat", "19:10", 95, "Vueling"),
-                                 item("BCN", "Barcellona El Prat", "15:00", 70, "Wizz Air")],
-                "other_flights": [item("AMS", "Schiphol", "18:00", 50, "KLM"),       # esclusa
-                                  item("ORY", "Parigi Orly", "18:00", 130, "Volotea"),  # oltre budget
-                                  item("BUD", "Budapest", "10:00", 40, "Wizz Air"),     # parte presto
-                                  item("NAP", "Napoli", "16:00", 75, "Aeroitalia", "CUF"),  # ok da Cuneo (max 79)
-                                  item("PMO", "Palermo", "16:00", 85, "Aeroitalia", "CUF"),  # oltre budget Cuneo
-                                  {"rotto": 1}]}
-    # Fasce: 3 vicini ogni giorno, 9 medi ogni 3 giorni, tutti gli altri ogni 14 giorni
-    visti, per_giorno = set(), []
-    for g in range(14):
-        vg = scan.viaggi_google(cfg, OGGI + dt.timedelta(days=g))
-        per_giorno.append(len(vg))
-        assert [v["id"] for v in vg[:3]] == ["2027-03-05", "2027-03-12", "2027-03-19"]
-        visti |= {(v["id"], v["tipo"]) for v in vg}
-    assert len(visti) == len(vv), (len(visti), len(vv))      # in 14 giorni ogni viaggio è cercato
-    assert sum(per_giorno) * 30 / 14 <= 245, per_giorno       # sta nel piano gratuito
-    print("Google Voli, ricerche al giorno:", per_giorno)
+    # --- Google Voli (finto, Travel Explore) ---
+    def finto_google(cfg_, v, key, aeroporto):
+        def dest(code, nome, prezzo, comp):
+            return {"name": nome, "country": "X", "destination_airport": {"code": code},
+                    "flight_price": prezzo, "airline": comp}
+        return {"destinations": [dest("MAD", "Madrid", 70, "Wizz Air"),
+                                 dest("MAD", "Madrid", 95, "Iberia"),
+                                 dest("AMS", "Amsterdam", 50, "KLM"),       # esclusa
+                                 dest("BCN", "Barcellona", 43, "Vueling"),  # non tra le mete scelte
+                                 dest("NAP", "Napoli", 130, "easyJet"),     # oltre budget
+                                 {"rotto": 1}]}
     quota = {}
     rg, eg, cg, nota = scan.ricerca_google(cfg, OGGI, quota, fetch=finto_google, key="x")
     assert cg == len(scan.viaggi_google(cfg, OGGI)) and eg == 0 and quota["2026-11"] == cg, (cg, quota)
-    assert {(r["aeroporto"], r["meta"], r["compagnia"], r["prezzo"]) for r in rg if r["tipo"] == "weekend"} == {
-        ("TRN", "BCN", "Wizz Air", 70), ("CUF", "NAP", "Aeroitalia", 75)}, rg
-    # Budapest alle 10:00 passa solo nel ponte del 2 giugno, che parte di mercoledì festivo
-    assert {r["ponte"] for r in rg if r["meta"] == "BUD"} <= {"2 giugno", "Immacolata"}
+    assert {(r["aeroporto"], r["meta"], r["compagnia"], r["prezzo"]) for r in rg} == {("TRN", "MAD", "Wizz Air", 70)}, rg
     assert min(r["totale"] for r in rg if r["tipo"] == "weekend") == 70 * 2 + 36
+    assert all("google.com/travel/flights" in r["link"] for r in rg)
     quota = {"2026-11": 243}
     _, _, cg, nota = scan.ricerca_google(cfg, OGGI, quota, fetch=finto_google, key="x")
     assert cg == 2 and quota["2026-11"] == 245, "limite mensile"

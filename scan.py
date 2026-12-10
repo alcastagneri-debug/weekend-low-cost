@@ -194,24 +194,17 @@ def ricerca(cfg, oggi, fetch=cerca_ryanair, pausa=1.0):
 
 # ---------- Google Voli (SerpApi): le altre compagnie ----------
 
-def cerca_google(cfg, v, key):
-    g = cfg["google"]
-    h_andata = int(ora_andata(cfg, v)[:2])
-    h_ritorno = int(cfg["orari"]["ritorno_dalle"][:2])
-    escluse = {m.upper() for m in cfg["mete_escluse"]}
+def cerca_google(cfg, v, key, aeroporto):
+    """Google Travel Explore: con una ricerca, il volo diretto più economico (non Ryanair)
+    verso ogni meta raggiungibile, per le date del viaggio. Non fornisce gli orari."""
     params = {
-        "engine": "google_flights",
-        "departure_id": ",".join(g["aeroporti"]),
-        "arrival_id": ",".join(m for m in g["mete"] if m.upper() not in escluse),
-        "type": "1",
+        "engine": "google_travel_explore",
+        "departure_id": aeroporto,
         "outbound_date": v["partenza"].isoformat(),
         "return_date": v["ritorno"].isoformat(),
-        "outbound_times": f"{h_andata},23",
-        "return_times": f"{h_ritorno},23",
-        "stops": "1",                     # solo voli diretti
+        "travel_mode": "1",               # solo voli
+        "stops": "1",                     # solo diretti
         "exclude_airlines": "FR",         # Ryanair la cerchiamo già gratis
-        "bags": "0",
-        "adults": "1",
         "currency": "EUR", "hl": "it", "gl": "it",
         "api_key": key,
     }
@@ -220,42 +213,37 @@ def cerca_google(cfg, v, key):
         with urllib.request.urlopen(url, timeout=90) as r:
             data = json.load(r)
     except Exception as e:
-        print(f"  ! Google Voli {v['id']} {v['tipo']}: {e}", file=sys.stderr)
+        print(f"  ! Google {aeroporto} {v['id']} {v['tipo']}: {e}", file=sys.stderr)
         return None
-    if data.get("error"):
-        # "Google hasn't returned any results" non è un errore vero
-        if "any results" in data["error"]:
-            return data
-        print(f"  ! Google Voli {v['id']}: {data['error']}", file=sys.stderr)
+    if data.get("error") and "any results" not in data["error"]:
+        print(f"  ! Google {aeroporto} {v['id']}: {data['error']}", file=sys.stderr)
         return None
     return data
 
 
 def leggi_google(data):
-    """Un risultato per aeroporto e meta: il più economico. Il prezzo di Google Voli è andata + ritorno."""
-    migliori = {}
-    for item in (data.get("best_flights") or []) + (data.get("other_flights") or []):
+    """Una tariffa per meta. Il prezzo di Google è andata + ritorno a persona."""
+    out = {}
+    for x in data.get("destinations") or []:
         try:
-            voli = item["flights"]
-            arr = voli[-1]["arrival_airport"]
-            t = {
-                "partenza_da": voli[0]["departure_airport"]["id"],
-                "meta": arr["id"],
-                "citta": arr.get("name", arr["id"]),
-                "paese": "",
-                "andata": voli[0]["departure_airport"]["time"][11:16],
-                "arrivo_andata": arr.get("time", "")[11:16],
-                "ritorno": "",
-                "arrivo_ritorno": "",
-                "prezzo": round(float(item["price"]), 2),
-                "compagnia": voli[0].get("airline", ""),
-            }
-        except (KeyError, TypeError, ValueError, IndexError):
+            aero = x.get("destination_airport") or {}
+            meta = (aero.get("code") or "").upper()
+            prezzo = x.get("flight_price")
+            if not meta or prezzo is None:
+                continue
+            t = {"meta": meta, "citta": x.get("name") or aero.get("name") or meta, "paese": x.get("country", ""),
+                 "andata": "", "arrivo_andata": "", "ritorno": "", "arrivo_ritorno": "",
+                 "prezzo": round(float(prezzo), 2), "compagnia": x.get("airline", "")}
+        except (TypeError, ValueError):
             continue
-        k = (t["partenza_da"], t["meta"])
-        if k not in migliori or t["prezzo"] < migliori[k]["prezzo"]:
-            migliori[k] = t
-    return list(migliori.values()), (data.get("search_metadata") or {}).get("google_flights_url", "")
+        if meta not in out or t["prezzo"] < out[meta]["prezzo"]:
+            out[meta] = t
+    return list(out.values())
+
+
+def link_google(aeroporto, meta, v):
+    q = f"Flights from {aeroporto} to {meta} on {v['partenza'].isoformat()} through {v['ritorno'].isoformat()} nonstop"
+    return "https://www.google.com/travel/flights?hl=it&curr=EUR&q=" + urllib.parse.quote(q)
 
 
 def viaggi_google(cfg, oggi):
@@ -274,7 +262,7 @@ def viaggi_google(cfg, oggi):
 
 
 def ricerca_google(cfg, oggi, quota, fetch=cerca_google, key=None):
-    """Prossimi N viaggi dagli aeroporti scelti, tutte le compagnie tranne Ryanair. Rispetta il limite mensile."""
+    """Viaggi scelti dalle fasce, per ogni aeroporto Google. Rispetta il limite mensile."""
     g = cfg.get("google") or {}
     key = key or os.environ.get("SERPAPI_KEY")
     if not g.get("attivo") or not key:
@@ -283,39 +271,38 @@ def ricerca_google(cfg, oggi, quota, fetch=cerca_google, key=None):
     usate = quota.get(mese, 0)
     risultati, errori, chiamate = [], 0, 0
     escluse = {m.upper() for m in cfg["mete_escluse"]}
+    scelte = {m.upper() for m in g.get("mete", [])}
     for v in viaggi_google(cfg, oggi):
-        if usate >= g["limite_mensile"]:
-            break
-        data = fetch(cfg, v, key)
-        chiamate += 1
-        usate += 1
-        if data is None:
-            errori += 1
-            continue
         giorni = (v["ritorno"] - v["partenza"]).days + 1
-        tariffe, link = leggi_google(data)
-        grezzi = len((data.get("best_flights") or []) + (data.get("other_flights") or []))
-        minimi = sorted((t["prezzo"], t["partenza_da"], t["meta"], t.get("compagnia", "")) for t in tariffe)[:3]
-        print(f"  Google {v['id']} {v['tipo']}: {grezzi} voli trovati, più economici: "
-              + (", ".join(f"{a}>{m} {c} €{p:.0f}" for p, a, m, c in minimi) or "nessuno")
-              + (f" ({data['error']})" if data.get("error") else ""))
-        for t in tariffe:
-            a = t.pop("partenza_da")
-            if a not in cfg["auto"]:
+        for a in g["aeroporti"]:
+            if usate >= g["limite_mensile"]:
+                break
+            data = fetch(cfg, v, key, a)
+            chiamate += 1
+            usate += 1
+            if data is None:
+                errori += 1
                 continue
+            tariffe = leggi_google(data)
             bud = budget_volo(cfg, a, giorni)
-            if t["meta"] in escluse or t["prezzo"] > bud or t["andata"] < ora_andata(cfg, v):
-                continue
-            auto = costo_auto(cfg, a, giorni)
-            t.update({
-                "chiave": f"G|{a}|{t['meta']}|{v['id']}|{v['tipo']}",
-                "aeroporto": a, "viaggio": v["id"], "tipo": v["tipo"], "ponte": v["nome"],
-                "dal": v["partenza"].isoformat(), "al": v["ritorno"].isoformat(),
-                "giorni": giorni, "budget": bud, "auto": auto,
-                "totale": round(t["prezzo"] * cfg["persone"] + auto),
-                "link": link or "https://www.google.com/travel/flights",
-            })
-            risultati.append(t)
+            minimi = sorted((t["prezzo"], t["meta"], t["compagnia"]) for t in tariffe)[:3]
+            print(f"  Google {a} {v['id']} {v['tipo']}: {len(tariffe)} mete, più economiche: "
+                  + (", ".join(f"{m} {c} €{p:.0f}" for p, m, c in minimi) or "nessuna"))
+            for t in tariffe:
+                if t["meta"] in escluse or t["prezzo"] > bud:
+                    continue
+                if g.get("solo_mete_scelte", True) and scelte and t["meta"] not in scelte:
+                    continue
+                auto = costo_auto(cfg, a, giorni)
+                t.update({
+                    "chiave": f"G|{a}|{t['meta']}|{v['id']}|{v['tipo']}",
+                    "aeroporto": a, "viaggio": v["id"], "tipo": v["tipo"], "ponte": v["nome"],
+                    "dal": v["partenza"].isoformat(), "al": v["ritorno"].isoformat(),
+                    "giorni": giorni, "budget": bud, "auto": auto,
+                    "totale": round(t["prezzo"] * cfg["persone"] + auto),
+                    "link": link_google(a, t["meta"], v),
+                })
+                risultati.append(t)
     quota[mese] = usate
     nota = f"Google Voli: {usate} ricerche usate su {g['limite_mensile']} questo mese."
     return risultati, errori, chiamate, nota
@@ -351,7 +338,7 @@ def componi_email(cfg, risultati, errori, chiamate, oggi, nota=""):
     for r in righe:
         testo.append(f"{'* ' if r['novita'] else '  '}{etichetta(d(r['dal']))} → {etichetta(d(r['al']))}"
                      f"{' (ponte ' + r['ponte'] + ')' if r['tipo'] == 'ponte' else ''}: "
-                     f"{r['aeroporto']} → {r['citta']} ({r['meta']}) {r['compagnia']} {r['andata']}/{r['ritorno'] or 'dalle ' + cfg['orari']['ritorno_dalle']}, "
+                     f"{r['aeroporto']} → {r['citta']} ({r['meta']}) {r['compagnia']} {(r['andata'] + '/' + r['ritorno']) if r['andata'] else 'orari da verificare'}, "
                      f"volo € {r['prezzo']:.0f} a persona, totale in {pers} € {r['totale']} {r['novita']}")
         testo.append(f"    {r['link']}")
     if errori:
@@ -366,7 +353,7 @@ def componi_email(cfg, risultati, errori, chiamate, oggi, nota=""):
             "<tr>"
             f'<td style="padding:8px;border-bottom:1px solid #e3e7ee;white-space:nowrap">{e(etichetta(d(r["dal"])))} → {e(etichetta(d(r["al"])))}{ponte}</td>'
             f'<td style="padding:8px;border-bottom:1px solid #e3e7ee"><b>{e(r["citta"])}</b> {e(r["meta"])}<br>'
-            f'<span style="color:#5b6573">da {e(NOMI_AEROPORTI.get(r["aeroporto"], r["aeroporto"]))} · {e(r["compagnia"])} · {e(r["andata"])} / {e(r["ritorno"] or "dalle " + cfg["orari"]["ritorno_dalle"])}</span></td>'
+            f'<span style="color:#5b6573">da {e(NOMI_AEROPORTI.get(r["aeroporto"], r["aeroporto"]))} · {e(r["compagnia"])} · {e(r["andata"] + " / " + r["ritorno"]) if r["andata"] else "orari da verificare"}</span></td>'
             f'<td style="padding:8px;border-bottom:1px solid #e3e7ee;text-align:right;white-space:nowrap">€ {r["prezzo"]:.0f}<br>'
             f'<span style="color:#5b6573;font-size:12px">max € {r["budget"]}</span></td>'
             f'<td style="padding:8px;border-bottom:1px solid #e3e7ee;text-align:right;white-space:nowrap"><b>€ {r["totale"]}</b><br>{nov}</td>'
@@ -422,7 +409,7 @@ def tabella_markdown(cfg, risultati, nota, oggi):
     out += ["| Date | Meta | Da | Compagnia | Orari | Volo a pers. | Totale | |", "|---|---|---|---|---|--:|--:|---|"]
     for r in righe:
         date = f"{etichetta(d(r['dal']))} → {etichetta(d(r['al']))}" + (f" (ponte {r['ponte']})" if r["tipo"] == "ponte" else "")
-        orari = f"{r['andata']} / {r['ritorno'] or 'dalle ' + cfg['orari']['ritorno_dalle']}"
+        orari = f"{r['andata']} / {r['ritorno']}" if r["andata"] else "da verificare"
         nov = f" **{r['novita']}**" if r["novita"] else ""
         cella = lambda s: str(s).replace("|", "/")
         out.append(f"| {cella(date)} | **{cella(r['citta'])}** {r['meta']} | {r['aeroporto']} | {cella(r['compagnia'])} | {orari} "
