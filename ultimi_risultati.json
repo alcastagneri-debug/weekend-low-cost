@@ -21,7 +21,7 @@
   "auto": 36,
   "totale": 145,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-02&dateIn=2027-04-04&isReturn=true&originIata=TRN&destinationIata=TPS",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CTA",
@@ -45,7 +45,7 @@
   "auto": 36,
   "totale": 157,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=TRN&destinationIata=CTA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMO",
@@ -69,7 +69,7 @@
   "auto": 36,
   "totale": 158,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=TRN&destinationIata=PMO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "SUF",
@@ -93,7 +93,7 @@
   "auto": 36,
   "totale": 159,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=TRN&destinationIata=SUF",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CTA",
@@ -117,7 +117,7 @@
   "auto": 36,
   "totale": 161,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=TRN&destinationIata=CTA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -141,7 +141,7 @@
   "auto": 46,
   "totale": 162,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-02&dateIn=2027-06-06&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PSR",
@@ -165,7 +165,7 @@
   "auto": 36,
   "totale": 172,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-09&dateIn=2027-04-11&isReturn=true&originIata=TRN&destinationIata=PSR",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TPS",
@@ -189,7 +189,7 @@
   "auto": 36,
   "totale": 173,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-04&dateIn=2027-06-06&isReturn=true&originIata=TRN&destinationIata=TPS",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "SUF",
@@ -213,7 +213,7 @@
   "auto": 36,
   "totale": 176,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=TRN&destinationIata=SUF",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -237,7 +237,7 @@
   "auto": 36,
   "totale": 176,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-02&dateIn=2027-04-04&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -261,7 +261,7 @@
   "auto": 46,
   "totale": 176,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-02&dateIn=2027-06-06&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -285,7 +285,7 @@
   "auto": 36,
   "totale": 178,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-16&dateIn=2027-04-18&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -309,7 +309,7 @@
   "auto": 36,
   "totale": 179,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-08&dateIn=2027-10-10&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -333,7 +333,7 @@
   "auto": 36,
   "totale": 182,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-26&dateIn=2027-03-28&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TPS",
@@ -357,7 +357,7 @@
   "auto": 36,
   "totale": 182,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-23&dateIn=2027-04-25&isReturn=true&originIata=TRN&destinationIata=TPS",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -381,7 +381,7 @@
   "auto": 36,
   "totale": 182,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-05-28&dateIn=2027-05-30&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TPS",
@@ -405,7 +405,7 @@
   "auto": 36,
   "totale": 184,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-05-14&dateIn=2027-05-16&isReturn=true&originIata=TRN&destinationIata=TPS",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CTA",
@@ -429,7 +429,7 @@
   "auto": 111,
   "totale": 193,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=MXP&destinationIata=CTA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "BRI",
@@ -453,7 +453,7 @@
   "auto": 36,
   "totale": 195,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=TRN&destinationIata=BRI",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -477,7 +477,7 @@
   "auto": 36,
   "totale": 196,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-04&dateIn=2027-06-06&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -501,7 +501,7 @@
   "auto": 36,
   "totale": 198,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-29&dateIn=2027-10-31&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -525,7 +525,7 @@
   "auto": 36,
   "totale": 200,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-11-05&dateIn=2027-11-07&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -549,7 +549,7 @@
   "auto": 36,
   "totale": 202,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-05-14&dateIn=2027-05-16&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -573,7 +573,7 @@
   "auto": 36,
   "totale": 202,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-18&dateIn=2027-06-20&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -597,7 +597,7 @@
   "auto": 36,
   "totale": 203,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-09&dateIn=2027-04-11&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMI",
@@ -621,7 +621,7 @@
   "auto": 111,
   "totale": 203,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-22&dateIn=2027-10-24&isReturn=true&originIata=MXP&destinationIata=PMI",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "BRI",
@@ -645,7 +645,7 @@
   "auto": 36,
   "totale": 204,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=TRN&destinationIata=BRI",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TPS",
@@ -669,7 +669,7 @@
   "auto": 46,
   "totale": 204,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-02&dateIn=2027-06-06&isReturn=true&originIata=TRN&destinationIata=TPS",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -693,7 +693,7 @@
   "auto": 36,
   "totale": 204,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-22&dateIn=2027-10-24&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -717,7 +717,7 @@
   "auto": 36,
   "totale": 206,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-05-21&dateIn=2027-05-23&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -741,7 +741,7 @@
   "auto": 36,
   "totale": 206,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-11&dateIn=2027-06-13&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -765,7 +765,7 @@
   "auto": 36,
   "totale": 206,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-08&dateIn=2027-10-10&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "SUF",
@@ -789,7 +789,7 @@
   "auto": 111,
   "totale": 208,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=MXP&destinationIata=SUF",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CTA",
@@ -813,7 +813,7 @@
   "auto": 111,
   "totale": 208,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=MXP&destinationIata=CTA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CTA",
@@ -837,7 +837,7 @@
   "auto": 36,
   "totale": 208,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-19&dateIn=2027-03-21&isReturn=true&originIata=TRN&destinationIata=CTA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -861,7 +861,7 @@
   "auto": 36,
   "totale": 208,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-07-09&dateIn=2027-07-11&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMO",
@@ -885,14 +885,14 @@
   "auto": 36,
   "totale": 209,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-19&dateIn=2027-03-21&isReturn=true&originIata=TRN&destinationIata=PMO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CAG",
   "citta": "Cagliari",
   "paese": "Italia",
-  "andata": "20:35",
-  "arrivo_andata": "22:10",
+  "andata": "15:35",
+  "arrivo_andata": "17:10",
   "ritorno": "17:20",
   "arrivo_ritorno": "18:50",
   "prezzo": 49.51,
@@ -909,7 +909,7 @@
   "auto": 111,
   "totale": 210,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=MXP&destinationIata=CAG",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PSR",
@@ -933,7 +933,7 @@
   "auto": 36,
   "totale": 210,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-16&dateIn=2027-04-18&isReturn=true&originIata=TRN&destinationIata=PSR",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -957,7 +957,7 @@
   "auto": 36,
   "totale": 210,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-23&dateIn=2027-04-25&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -981,7 +981,7 @@
   "auto": 36,
   "totale": 210,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-18&dateIn=2027-06-20&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "MLA",
@@ -1005,7 +1005,7 @@
   "auto": 111,
   "totale": 211,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-22&dateIn=2027-10-24&isReturn=true&originIata=MXP&destinationIata=MLA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -1029,7 +1029,7 @@
   "auto": 36,
   "totale": 214,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-09-17&dateIn=2027-09-19&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -1053,7 +1053,7 @@
   "auto": 36,
   "totale": 214,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-11-12&dateIn=2027-11-14&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CTA",
@@ -1077,7 +1077,7 @@
   "auto": 111,
   "totale": 215,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-19&dateIn=2027-03-21&isReturn=true&originIata=MXP&destinationIata=CTA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMI",
@@ -1101,7 +1101,7 @@
   "auto": 111,
   "totale": 215,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-08&dateIn=2027-10-10&isReturn=true&originIata=MXP&destinationIata=PMI",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CAG",
@@ -1125,7 +1125,7 @@
   "auto": 36,
   "totale": 216,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=TRN&destinationIata=CAG",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -1149,7 +1149,7 @@
   "auto": 36,
   "totale": 216,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-05-21&dateIn=2027-05-23&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -1173,7 +1173,7 @@
   "auto": 41,
   "totale": 217,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-29&dateIn=2027-11-01&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMO",
@@ -1197,7 +1197,7 @@
   "auto": 36,
   "totale": 218,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=TRN&destinationIata=PMO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -1221,7 +1221,7 @@
   "auto": 36,
   "totale": 218,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-05-28&dateIn=2027-05-30&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -1245,7 +1245,7 @@
   "auto": 111,
   "totale": 222,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-19&dateIn=2027-03-21&isReturn=true&originIata=MXP&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -1269,7 +1269,7 @@
   "auto": 41,
   "totale": 223,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-26&dateIn=2027-03-29&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -1293,7 +1293,7 @@
   "auto": 36,
   "totale": 224,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-04&dateIn=2027-06-06&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "AHO",
@@ -1317,7 +1317,7 @@
   "auto": 111,
   "totale": 225,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=MXP&destinationIata=AHO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PSR",
@@ -1341,7 +1341,7 @@
   "auto": 36,
   "totale": 225,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-02&dateIn=2027-04-04&isReturn=true&originIata=TRN&destinationIata=PSR",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "MLA",
@@ -1365,7 +1365,7 @@
   "auto": 111,
   "totale": 225,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-09-17&dateIn=2027-09-19&isReturn=true&originIata=MXP&destinationIata=MLA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "REG",
@@ -1389,7 +1389,7 @@
   "auto": 111,
   "totale": 226,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=MXP&destinationIata=REG",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "BRI",
@@ -1413,7 +1413,7 @@
   "auto": 111,
   "totale": 226,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-19&dateIn=2027-03-21&isReturn=true&originIata=MXP&destinationIata=BRI",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -1437,7 +1437,7 @@
   "auto": 36,
   "totale": 226,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-15&dateIn=2027-10-17&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PSR",
@@ -1461,7 +1461,7 @@
   "auto": 111,
   "totale": 227,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-02&dateIn=2027-04-04&isReturn=true&originIata=MXP&destinationIata=PSR",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PSR",
@@ -1485,7 +1485,7 @@
   "auto": 111,
   "totale": 227,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-30&dateIn=2027-05-02&isReturn=true&originIata=MXP&destinationIata=PSR",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CAG",
@@ -1509,7 +1509,7 @@
   "auto": 111,
   "totale": 228,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=MXP&destinationIata=CAG",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "SUF",
@@ -1533,7 +1533,7 @@
   "auto": 111,
   "totale": 228,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-19&dateIn=2027-03-21&isReturn=true&originIata=MXP&destinationIata=SUF",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -1557,7 +1557,7 @@
   "auto": 36,
   "totale": 228,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-06-11&dateIn=2027-06-13&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "BCN",
@@ -1581,7 +1581,7 @@
   "auto": 36,
   "totale": 228,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-10-29&dateIn=2027-10-31&isReturn=true&originIata=TRN&destinationIata=BCN",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TPS",
@@ -1605,7 +1605,7 @@
   "auto": 36,
   "totale": 230,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-09&dateIn=2027-04-11&isReturn=true&originIata=TRN&destinationIata=TPS",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMO",
@@ -1629,7 +1629,7 @@
   "auto": 111,
   "totale": 231,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=MXP&destinationIata=PMO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "AHO",
@@ -1653,7 +1653,7 @@
   "auto": 111,
   "totale": 232,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=MXP&destinationIata=AHO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMO",
@@ -1677,7 +1677,7 @@
   "auto": 111,
   "totale": 233,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=MXP&destinationIata=PMO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "SUF",
@@ -1701,7 +1701,7 @@
   "auto": 111,
   "totale": 233,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-12&dateIn=2027-03-14&isReturn=true&originIata=MXP&destinationIata=SUF",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "BRI",
@@ -1725,7 +1725,7 @@
   "auto": 111,
   "totale": 234,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-03-05&dateIn=2027-03-07&isReturn=true&originIata=MXP&destinationIata=BRI",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "PMO",
@@ -1749,7 +1749,7 @@
   "auto": 36,
   "totale": 234,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-02&dateIn=2027-04-04&isReturn=true&originIata=TRN&destinationIata=PMO",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CTA",
@@ -1773,7 +1773,7 @@
   "auto": 111,
   "totale": 235,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-09&dateIn=2027-04-11&isReturn=true&originIata=MXP&destinationIata=CTA",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "CRL",
@@ -1797,7 +1797,7 @@
   "auto": 36,
   "totale": 235,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-04-30&dateIn=2027-05-02&isReturn=true&originIata=TRN&destinationIata=CRL",
-  "novita": "nuova"
+  "novita": ""
  },
  {
   "meta": "TIA",
@@ -1821,6 +1821,6 @@
   "auto": 46,
   "totale": 240,
   "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-12-08&dateIn=2027-12-12&isReturn=true&originIata=TRN&destinationIata=TIA",
-  "novita": "nuova"
+  "novita": ""
  }
 ]
