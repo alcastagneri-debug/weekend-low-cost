@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write         # serve per salvare stato.json e confrontare con il giorno dopo
+  issues: write           # riepilogo come segnalazione: GitHub lo manda per email
 
 concurrency:
   group: ricerca
@@ -30,6 +31,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scan.py
 
       - name: Salva lo stato per il confronto di domani
