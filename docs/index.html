@@ -105,6 +105,7 @@ pre,.scroll{overflow-x:auto}
   <p class="lede" id="risinfo" style="margin:0 0 14px">Caricamento…</p>
   <div class="filters" style="margin:0 0 16px">
     <div class="f"><label for="rmese" style="color:var(--mute)">Mese</label><select id="rmese"><option value="">Tutti</option></select></div>
+    <div class="f"><label for="rord" style="color:var(--mute)">Ordina</label><select id="rord"><option value="data">Dal più vicino</option><option value="prezzo">Dal meno caro</option></select></div>
     <div class="f"><label for="raero" style="color:var(--mute)">Da</label><select id="raero"><option value="">Tutti</option><option>TRN</option><option>MXP</option><option>CUF</option></select></div>
     <div class="f"><label for="rcerca" style="color:var(--mute)">Cerca meta</label><input id="rcerca" placeholder="es. Catania" style="width:180px"></div>
   </div>
@@ -253,8 +254,8 @@ function renderRis(){const box=$('#rislist');
   const mesi=[...new Set(ris.voli.map(v=>v.dal.slice(0,7)))].sort();const sel=$('#rmese').value;
   $('#rmese').innerHTML='<option value="">Tutti</option>'+mesi.map(m=>`<option value="${m}"${m===sel?' selected':''}>${['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'][+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join('');
   const fa=$('#raero').value,q=$('#rcerca').value.trim().toLowerCase();
-  const L=ris.voli.filter(v=>(!$('#rmese').value||v.dal.startsWith($('#rmese').value))&&(!fa||v.aeroporto===fa)&&(!q||String(v.citta).toLowerCase().includes(q)||String(v.meta).toLowerCase().includes(q))&&!skipped(v.meta)).sort((a,b)=>a.dal.localeCompare(b.dal)||a.totale-b.totale);
-  $('#risinfo').textContent=`Ricerca del ${esc(ris.aggiornato||'')}: ${ris.voli.length} voli nel budget${ris.fonte?' · '+ris.fonte:''}. In ordine di data; a parità di data, dal totale più basso (volo × persone + auto e parcheggio).`;
+  const L=ris.voli.filter(v=>(!$('#rmese').value||v.dal.startsWith($('#rmese').value))&&(!fa||v.aeroporto===fa)&&(!q||String(v.citta).toLowerCase().includes(q)||String(v.meta).toLowerCase().includes(q))&&!skipped(v.meta)).sort($('#rord').value==='prezzo'?(a,b)=>a.totale-b.totale||a.dal.localeCompare(b.dal):(a,b)=>a.dal.localeCompare(b.dal)||a.totale-b.totale);
+  $('#risinfo').textContent=`Ricerca del ${esc(ris.aggiornato||'')}: ${ris.voli.length} voli nel budget${ris.fonte?' · '+ris.fonte:''}. ${$('#rord').value==='prezzo'?'Dal totale più basso':'In ordine di data'} (totale = volo × persone + auto e parcheggio).`;
   box.innerHTML=L.length?L.map((v,i)=>{const d1=D8(v.dal),d2=D8(v.al);const link=/^https:\/\//.test(v.link||'')?v.link:(v.compagnia==='Ryanair'?`https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=${encodeURIComponent(v.dal)}&dateIn=${encodeURIComponent(v.al)}&isReturn=true&originIata=${encodeURIComponent(v.aeroporto)}&destinationIata=${encodeURIComponent(v.meta)}`:`https://www.google.com/travel/flights?hl=it&curr=EUR&q=${encodeURIComponent(`Flights from ${v.aeroporto} to ${v.meta} on ${v.dal} through ${v.al} nonstop`)}`);
     return `<div class="rrow"><div class="rd">${gl(d1)} → ${gl(d2)}${v.ponte?`<small>Ponte ${esc(v.ponte)}</small>`:''}</div>
     <div class="rm"><b>${esc(v.citta)}</b> ${esc(v.meta)}${v.novita?`<span class="new">${esc(v.novita)}</span>`:''}<span>da ${esc(v.aeroporto)} · ${esc(v.compagnia)} · ${v.andata?esc(v.andata)+' / '+esc(v.ritorno):'orari da verificare'}</span></div>
@@ -264,6 +265,8 @@ function renderRis(){const box=$('#rislist');
 $('#rislist').addEventListener('click',async e=>{const b=e.target.closest('[data-salva]');if(!b)return;const v=$('#rislist')._list[+b.dataset.salva];if(!v)return;
   const o={id:'o'+Date.now().toString(36),wk:v.tipo==='ponte'?v.viaggio:v.dal,orig:v.aeroporto,dest:v.meta,air:v.compagnia,price:String(Math.round(v.prezzo)),pax:String(st.pax||2),tout:v.andata||'',tin:v.ritorno||'',note:'dalla ricerca automatica',at:new Date().toISOString()};if(v.tipo==='ponte')o.pn=true;
   offers.push(o);persistLocal();render();b.textContent='Salvata ✓';b.disabled=true;if(col){try{await col.doc(o.id).set(o)}catch{}}});
+try{const o=localStorage.getItem('wk-rord');if(o)$('#rord').value=o}catch(e){}
+$('#rord').addEventListener('change',()=>{try{localStorage.setItem('wk-rord',$('#rord').value)}catch(e){}renderRis()});
 ['#rmese','#raero'].forEach(s=>$(s).addEventListener('change',renderRis));$('#rcerca').addEventListener('input',renderRis);
 function render(){renderBoard();renderOffers();renderRis()}
 renderTop();render();
