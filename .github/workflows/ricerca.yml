@@ -38,6 +38,6 @@ jobs:
         run: |
           git config user.name "ricerca-automatica"
           git config user.email "ricerca-automatica@users.noreply.github.com"
-          git add stato.json ultimi_risultati.json quota_google.json
+          git add stato.json ultimi_risultati.json quota_google.json docs/risultati.json
           git diff --cached --quiet || git commit -m "Ricerca del $(date +%F)"
           git push
