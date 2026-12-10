@@ -448,6 +448,30 @@ def pubblica_segnalazione(oggetto, corpo_md):
     return True
 
 
+CAMPI_SITO = ("dal", "al", "tipo", "ponte", "viaggio", "aeroporto", "meta", "citta", "compagnia",
+              "andata", "ritorno", "prezzo", "totale", "novita", "link")
+
+
+def scrivi_sito(risultati, nota):
+    """Scrive docs/risultati.json, letto dall'app pubblicata su GitHub Pages."""
+    try:
+        from zoneinfo import ZoneInfo
+        adesso = dt.datetime.now(ZoneInfo("Europe/Rome"))
+    except Exception:
+        adesso = dt.datetime.now()
+    voli = [{k: r[k] for k in CAMPI_SITO if r.get(k) not in (None, "", False) or k in ("ponte", "andata", "ritorno", "novita")}
+            for r in risultati]
+    for v in voli:
+        if v.get("novita") is True:
+            v["novita"] = "nuova"
+        elif v.get("novita") in (None, False):
+            v["novita"] = ""
+    dati = {"aggiornato": adesso.strftime("%d/%m/%Y ore %H:%M"), "fonte": nota, "voli": voli}
+    cartella = HERE / "docs"
+    cartella.mkdir(exist_ok=True)
+    (cartella / "risultati.json").write_text(json.dumps(dati, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
     oggi = dt.date.today()
@@ -472,6 +496,7 @@ def main():
     stato = confronta(risultati, stato_prec)
     file_stato.write_text(json.dumps(stato, indent=1, sort_keys=True), encoding="utf-8")
     (HERE / "ultimi_risultati.json").write_text(json.dumps(risultati, indent=1, ensure_ascii=False), encoding="utf-8")
+    scrivi_sito(risultati, nota)
 
     novita = any(r["novita"] for r in risultati)
     if novita or cfg["email"]["invia_anche_senza_novita"]:
