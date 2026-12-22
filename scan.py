@@ -448,7 +448,7 @@ def pubblica_segnalazione(oggetto, corpo_md):
     return True
 
 
-CAMPI_SITO = ("dal", "al", "tipo", "ponte", "viaggio", "aeroporto", "meta", "citta", "compagnia",
+CAMPI_SITO = ("dal", "al", "tipo", "ponte", "viaggio", "aeroporto", "meta", "citta", "paese", "compagnia",
               "andata", "ritorno", "prezzo", "totale", "novita", "link")
 
 
