@@ -86,7 +86,8 @@ def esegui(cfg, oggi, cartella, viaggi, fetch=richiesta, pausa=None):
     pausa = t["pausa_secondi"] if pausa is None else pausa
     elenco, chiamate, errori, ultimo_errore = [], 0, 0, ""
     for v in viaggi:
-        riga = {"viaggio": v["id"], "tipo": v["tipo"], "ponte": v.get("nome", ""),
+        chiave = v["id"] if v["tipo"] == "weekend" else f'{v["id"]}-ponte'
+        riga = {"viaggio": chiave, "tipo": v["tipo"], "ponte": v.get("nome", ""),
                 "dal": v["partenza"].isoformat(), "al": v["ritorno"].isoformat(),
                 "andata": {}, "ritorno": {}, "totale": None, "stato": "non ancora in vendita", "novita": ""}
         if (v["partenza"] - oggi).days <= t["giorni_avanti"]:
@@ -104,7 +105,7 @@ def esegui(cfg, oggi, cartella, viaggi, fetch=richiesta, pausa=None):
                 if pa and pr:
                     riga["totale"] = round(min(pa) + min(pr), 2)
                     riga["stato"] = "in vendita"
-                    vecchio = prec.get(v["id"])
+                    vecchio = prec.get(chiave)
                     if vecchio is None:
                         riga["novita"] = "nuovo"
                     elif riga["totale"] < vecchio - 0.5:

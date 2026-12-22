@@ -42,6 +42,8 @@ def test():
         def rotto(*a):
             raise OSError("HTTP Error 403: Forbidden")
         r3 = treni.esegui({"persone": 2}, oggi, cart, viaggi, fetch=rotto, pausa=0)
+        p = treni.esegui({"persone": 2}, oggi, cart, [dict(viaggi[0]), dict(viaggi[0], tipo="ponte", nome="X")], fetch=finto, pausa=0)
+        assert [x["viaggio"] for x in p["viaggi"]] == ["a", "a-ponte"]
         assert r3["errori"] == 2 and r3["viaggi"][0]["stato"] == "errore di lettura" and "403" in r3["ultimo_errore"]
     print("Test treni passati.")
 
