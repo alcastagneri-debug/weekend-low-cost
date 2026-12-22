@@ -497,6 +497,11 @@ def main():
     file_stato.write_text(json.dumps(stato, indent=1, sort_keys=True), encoding="utf-8")
     (HERE / "ultimi_risultati.json").write_text(json.dumps(risultati, indent=1, ensure_ascii=False), encoding="utf-8")
     scrivi_sito(risultati, nota)
+    try:
+        import treni
+        treni.esegui(cfg, oggi, HERE, viaggi(cfg, oggi))
+    except Exception as e:
+        print("Treni Parigi: errore", e)
 
     novita = any(r["novita"] for r in risultati)
     if novita or cfg["email"]["invia_anche_senza_novita"]:
