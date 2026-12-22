@@ -87,6 +87,7 @@ pre,.scroll{overflow-x:auto}
     <button role="tab" data-tab="offerte">Offerte</button>
     <button role="tab" data-tab="mete">Mete</button>
     <button role="tab" data-tab="costi">Costi auto</button>
+    <button role="tab" data-tab="treno">Treno Parigi</button>
   </nav>
   <div id="wkfilters">
     <div class="filters">
@@ -112,6 +113,17 @@ pre,.scroll{overflow-x:auto}
   </div>
   <div id="rislist"></div>
   <p class="note">Prezzi letti al momento della ricerca: verifica sempre sul sito prima di prenotare. "Orari da verificare": Google non fornisce gli orari, controlla che l'andata sia venerdì dopo le 14 e il ritorno domenica dopo le 17.</p>
+</div></section>
+
+<section class="band panel" data-panel="treno"><div class="wrap">
+  <h2>Treno per Parigi</h2>
+  <p class="lede" id="trinfo" style="margin:0 0 14px">Caricamento…</p>
+  <div class="filters" style="margin:0 0 16px">
+    <div class="f"><label for="trmese" style="color:var(--mute)">Mese</label><select id="trmese"><option value="">Tutti</option></select></div>
+    <div class="f" style="align-self:end"><label style="display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink)"><input type="checkbox" id="trsolo"> Solo con prezzo</label></div>
+  </div>
+  <div id="trlist"></div>
+  <p class="note">Torino Porta Susa ↔ Paris Gare de Lyon, diretti. Frecciarossa 9292 (ven 7:10 → 13:22) e 9287 (dom 15:26 → 21:20): prezzi letti ogni mattina da Trenitalia, che vende i treni per Parigi solo poche settimane prima. TGV SNCF delle 7:36 e del primo pomeriggio: SNCF non si può leggere in automatico, scrivi tu il prezzo (resta su questo telefono). Il confronto col volo include auto e parcheggio; il treno no (arrivo a Porta Susa escluso).</p>
 </div></section>
 
 <section class="band panel" data-panel="weekend"><div class="wrap">
@@ -290,8 +302,37 @@ $('#skipform').addEventListener('submit',e=>{e.preventDefault();const v=$('#skip
   if(skipped(c)){$('#skipmsg').textContent=`${NAMES[c]||c} è già esclusa.`;return}
   st.skip.push({c,n:NAMES[c]||c});$('#skipin').value='';$('#skipmsg').textContent=`${NAMES[c]||c} esclusa.`;saveSkip()});
 $('#skiplist').addEventListener('click',e=>{const b=e.target.closest('[data-unskip]');if(!b)return;const c=b.dataset.unskip;st.skip=st.skip.filter(x=>x.c!==c);$('#skipmsg').textContent=`${NAMES[c]||c} di nuovo tra le mete.`;saveSkip()});
-const TABS=['risultati','weekend','offerte','mete','costi'];function showTab(){let t=(location.hash||'').slice(1);if(!TABS.includes(t))t='risultati';document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.panel!==t);$('#wkfilters').hidden=t!=='weekend'}
+let tr=null;
+const TSNCF=(()=>{try{return JSON.parse(localStorage.getItem('wk-treni-sncf')||'{}')}catch{return {}}})();
+const saveSNCF=()=>{try{localStorage.setItem('wk-treni-sncf',JSON.stringify(TSNCF))}catch{}};
+const eur=n=>'€ '+(Math.round(n*100)/100).toLocaleString('it-IT',{minimumFractionDigits:0,maximumFractionDigits:2});
+function renderTreni(){const box=$('#trlist');if(!box)return;
+  if(!tr||!Array.isArray(tr.viaggi)){$('#trinfo').textContent=tr===false?'Prezzi dei treni non disponibili al momento: riprova più tardi.':'Prezzi dei treni non ancora caricati: arrivano con la ricerca del mattino.';box.innerHTML='';return}
+  const mesi=[...new Set(tr.viaggi.map(v=>v.dal.slice(0,7)))].sort(),sel=$('#trmese').value;
+  $('#trmese').innerHTML='<option value="">Tutti</option>'+mesi.map(m=>`<option value="${m}"${m===sel?' selected':''}>${['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'][+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join('');
+  const solo=$('#trsolo').checked,PAR=['BVA','ORY','CDG'];
+  const L=tr.viaggi.filter(v=>(!$('#trmese').value||v.dal.startsWith($('#trmese').value))&&(!solo||v.totale!=null||(TSNCF[v.viaggio]&&TSNCF[v.viaggio].a&&TSNCF[v.viaggio].r)));
+  const inV=tr.viaggi.filter(v=>v.totale!=null).length;
+  $('#trinfo').textContent=`Ricerca del ${tr.aggiornato||''}: ${inV} weekend su ${tr.viaggi.length} già in vendita su Trenitalia. Prezzi per ${tr.persone||2} persone, andata + ritorno.`+(tr.errori?` Attenzione: ${tr.errori} ricerche non riuscite.`:'');
+  const tr1=(o,n)=>o&&o[n]?`<b>FR ${esc(n)}</b> ${esc(o[n].parte)} → ${esc(o[n].arriva)} · ${o[n].prezzo!=null?eur(o[n].prezzo):'<span style="color:var(--mute)">non in vendita</span>'}`:`<b>FR ${esc(n)}</b> <span style="color:var(--mute)">non trovato</span>`;
+  box.innerHTML=L.length?L.map(v=>{const d1=D8(v.dal),d2=D8(v.al),m=TSNCF[v.viaggio]||{};
+    const vol=ris&&Array.isArray(ris.voli)?ris.voli.filter(x=>PAR.includes(x.meta)&&x.dal===v.dal&&x.al===v.al).sort((a,b)=>a.totale-b.totale)[0]:null;
+    const sn=(+m.a>0&&+m.r>0)?(+m.a)+(+m.r):null;
+    return `<div class="rrow" style="align-items:flex-start"><div class="rd">${gl(d1)} → ${gl(d2)}${v.ponte?`<small>Ponte ${esc(v.ponte)}</small>`:''}</div>
+    <div class="rm" style="min-width:0"><span style="display:block;margin:0 0 4px">Andata ${(tr.treni&&tr.treni.andata||['9292']).map(n=>tr1(v.andata,n)).join(' · ')}</span>
+    <span style="display:block;margin:0 0 6px">Ritorno ${(tr.treni&&tr.treni.ritorno||['9287']).map(n=>tr1(v.ritorno,n)).join(' · ')}</span>
+    <span style="display:block">TGV SNCF (7:36 / pomeriggio), prezzo per ${tr.persone||2}: andata <input data-sn="${esc(v.viaggio)}" data-k="a" inputmode="decimal" value="${m.a||''}" style="width:70px"> ritorno <input data-sn="${esc(v.viaggio)}" data-k="r" inputmode="decimal" value="${m.r||''}" style="width:70px"></span>
+    <span style="display:block;margin-top:4px">${vol?`Volo più economico per Parigi: ${esc(vol.citta)} ${esc(vol.meta)} da ${esc(vol.aeroporto)}, ${eur(vol.totale)} con auto e parcheggio`:'Nessun volo per Parigi nel budget in questo weekend'}</span></div>
+    <div class="rp">${v.totale!=null?`<b>${eur(v.totale)}</b><small>Frecciarossa A/R</small>`:`<small>${esc(v.stato||'')}</small>`}${v.novita?`<span class="new">${esc(v.novita)}</span>`:''}${sn!=null?`<small>TGV A/R ${eur(sn)}</small>`:''}</div>
+    <div class="racts"><a class="go" href="https://www.trenitalia.com/it.html" target="_blank" rel="noopener">Trenitalia</a> <a class="go" href="https://www.sncf-connect.com/it-it" target="_blank" rel="noopener">SNCF Connect</a></div></div>`}).join(''):'<p class="lede">Nessun weekend con questi filtri.</p>';
+}
+const TABS=['risultati','weekend','offerte','mete','costi','treno'];function showTab(){let t=(location.hash||'').slice(1);if(!TABS.includes(t))t='risultati';document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.panel!==t);$('#wkfilters').hidden=t!=='weekend';if(t==='treno')renderTreni()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.tab)}catch{location.hash=b.dataset.tab}showTab()});addEventListener('hashchange',showTab);showTab();
+$('#trmese').addEventListener('change',renderTreni);$('#trsolo').addEventListener('change',renderTreni);
+$('#trlist').addEventListener('change',e=>{const i=e.target.closest('[data-sn]');if(!i)return;const id=i.dataset.sn,k=i.dataset.k;TSNCF[id]=TSNCF[id]||{};const n=parseFloat(String(i.value).replace(',','.'));if(n>0)TSNCF[id][k]=n;else delete TSNCF[id][k];saveSNCF();renderTreni()});
+(async()=>{try{if(window.claude&&claude.use){const db=await claude.use('db');if(db){db.doc('treni/ultimi').onSnapshot(s=>{const d=s&&typeof s.data==='function'?s.data():s;tr=d||null;renderTreni()},()=>{tr=false;renderTreni()});return}}}catch{}
+  try{const r=await fetch('treni.json',{cache:'no-store'});tr=r.ok?await r.json():false}catch{tr=false}renderTreni()})();
+
 $('#cartab').addEventListener('input',e=>{const {c,k}=e.target.dataset;if(!c)return;st.car[c][k]=+e.target.value||0;save();renderCar();render()});
 $('#cons').addEventListener('input',e=>{st.car.cons=+e.target.value||0;save();renderCar();render()});
 $('#fuel').addEventListener('input',e=>{st.car.fuel=+e.target.value||0;save();renderCar();render()});
